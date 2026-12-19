@@ -1,0 +1,260 @@
+{
+  "bubble": {
+    "name": "Bubble Sort",
+    "category": "simple",
+    "idea": "Repeatedly swap neighbours that are in the wrong order, so big values bubble to the end.",
+    "description": "Compares neighbouring elements and swaps them when they are out of order. After every pass the largest unsorted value reaches the end. If a pass makes no swap, the array is already sorted and the algorithm stops early.",
+    "steps": [
+      "Walk from left to right, comparing each pair of neighbours.",
+      "If the left value is bigger, swap the two.",
+      "At the end of the pass the largest value is at the end: it is final (green).",
+      "Repeat on the remaining, shorter part.",
+      "If a whole pass makes no swap, stop: the array is sorted."
+    ],
+    "whenToUse": "Teaching and tiny arrays. The early exit makes it O(n) on already sorted data, but it is slow in general.",
+    "complexity": { "best": "O(n)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)" },
+    "stable": true,
+    "pseudocode": [
+      "for pass = 0 to n - 2",
+      "  swapped = false",
+      "  for j = 0 to n - 2 - pass",
+      "    if a[j] > a[j + 1]",
+      "      swap(a[j], a[j + 1]); swapped = true",
+      "  mark a[n - 1 - pass] as final",
+      "  if not swapped: stop (early exit)"
+    ]
+  },
+  "cocktail": {
+    "name": "Cocktail Shaker Sort",
+    "category": "simple",
+    "idea": "Bubble Sort in both directions: big values move right, then small values move left.",
+    "description": "A Bubble Sort variant that alternates a forward sweep (largest value to the right end) with a backward sweep (smallest value to the left end). Small values near the end no longer need many passes to reach the front.",
+    "steps": [
+      "Forward sweep: compare neighbours left to right and swap when needed.",
+      "The largest value of the range is now final at the right end.",
+      "Backward sweep: compare neighbours right to left and swap when needed.",
+      "The smallest value of the range is now final at the left end.",
+      "Shrink the range from both sides and repeat; stop early if a sweep makes no swap."
+    ],
+    "whenToUse": "Same uses as Bubble Sort; it does better when a few small values sit near the end (the \"turtles\" problem).",
+    "complexity": { "best": "O(n)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)" },
+    "stable": true,
+    "pseudocode": [
+      "start = 0; end = n - 1",
+      "while start < end",
+      "  forward: for j = start to end - 1",
+      "    if a[j] > a[j + 1]: swap them",
+      "  mark a[end] as final; end = end - 1",
+      "  if no swap in this sweep: stop",
+      "  backward: for j = end - 1 down to start",
+      "    if a[j] > a[j + 1]: swap them",
+      "  mark a[start] as final; start = start + 1",
+      "  if no swap in this sweep: stop"
+    ]
+  },
+  "selection": {
+    "name": "Selection Sort",
+    "category": "simple",
+    "idea": "Find the smallest remaining value and put it in the next position.",
+    "description": "Scans the unsorted part to find the smallest value and swaps it into the next position of the sorted part. It always performs the full scan, so even a sorted array costs O(n²) comparisons, but it makes at most n - 1 swaps.",
+    "steps": [
+      "Assume the first unsorted value is the minimum (purple).",
+      "Scan the rest of the unsorted part; whenever a smaller value appears, it becomes the new minimum.",
+      "Swap the minimum into the first unsorted position.",
+      "That position is now final (green).",
+      "Repeat until one value is left."
+    ],
+    "whenToUse": "When writes are expensive: it makes very few swaps. It never benefits from partly sorted input.",
+    "complexity": { "best": "O(n²)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)" },
+    "stable": false,
+    "pseudocode": [
+      "for i = 0 to n - 2",
+      "  min = i",
+      "  for j = i + 1 to n - 1",
+      "    if a[j] < a[min]",
+      "      min = j",
+      "  if min != i: swap(a[i], a[min])",
+      "  mark a[i] as final"
+    ]
+  },
+  "insertion": {
+    "name": "Insertion Sort",
+    "category": "simple",
+    "idea": "Take the next value and slide it left into its place inside the sorted prefix.",
+    "description": "Keeps a sorted prefix and inserts the next key into it by shifting larger values one position to the right. The prefix is sorted internally, but its positions are not final until the end. Very fast on nearly sorted data.",
+    "steps": [
+      "Take the next value as the key (purple).",
+      "Compare it with the values to its left.",
+      "While a left value is bigger, shift it one position to the right.",
+      "Drop the key into the gap that is left.",
+      "Repeat for every value. Nothing is final until the very end."
+    ],
+    "whenToUse": "Small or nearly sorted arrays. Real libraries use it for small pieces inside faster algorithms.",
+    "complexity": { "best": "O(n)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)" },
+    "stable": true,
+    "pseudocode": [
+      "for i = 1 to n - 1",
+      "  key = a[i]; j = i - 1",
+      "  while j >= 0 and a[j] > key",
+      "    a[j + 1] = a[j]   // shift right",
+      "    j = j - 1",
+      "  a[j + 1] = key"
+    ]
+  },
+  "shell": {
+    "name": "Shell Sort",
+    "category": "efficient",
+    "idea": "Insertion Sort on elements far apart first, then closer and closer.",
+    "description": "Runs insertion sort on elements that are \"gap\" positions apart, then halves the gap. Large gaps move values a long way with few steps, so the final pass (gap 1, plain insertion sort) has almost nothing left to do. This lab uses Shell's original gaps n/2, n/4, ..., 1.",
+    "steps": [
+      "Start with gap = n / 2.",
+      "For every value, do an insertion sort among the values that are gap positions apart.",
+      "Halve the gap and repeat.",
+      "The last pass uses gap 1: an ordinary insertion sort on an almost sorted array."
+    ],
+    "whenToUse": "Simple to write, no extra memory, much faster than the O(n²) sorts on medium arrays. Its exact speed depends on the gap sequence.",
+    "complexity": { "best": "O(n log n)", "average": "gap-dependent", "worst": "O(n²)", "space": "O(1)" },
+    "stable": false,
+    "pseudocode": [
+      "gap = floor(n / 2)",
+      "while gap > 0",
+      "  for i = gap to n - 1",
+      "    key = a[i]; j = i",
+      "    while j >= gap and a[j - gap] > key",
+      "      a[j] = a[j - gap]   // shift by gap",
+      "      j = j - gap",
+      "    a[j] = key",
+      "  gap = floor(gap / 2)"
+    ]
+  },
+  "merge": {
+    "name": "Merge Sort",
+    "category": "efficient",
+    "idea": "Split in half, sort each half, then merge the two sorted halves.",
+    "description": "A divide and conquer algorithm. It splits the array until pieces have one element, then merges sorted pieces back together. Merging reads the two halves, collects the smaller front value each time into a buffer, and copies the buffer back. Ties take the left value first, so it is stable.",
+    "steps": [
+      "Split the range into a left and a right half (the dimmed bars are outside the current range).",
+      "Sort each half the same way, until a piece has one element.",
+      "Merge: compare the front values of the two halves and take the smaller into a buffer.",
+      "When one half runs out, take the rest of the other half.",
+      "Copy the buffer back into the range: it is now sorted."
+    ],
+    "whenToUse": "When you need guaranteed O(n log n) and stability, e.g. sorting records by several keys. Costs O(n) extra memory.",
+    "complexity": { "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(n)" },
+    "stable": true,
+    "pseudocode": [
+      "mergeSort(lo, hi):",
+      "  if lo >= hi: return",
+      "  mid = floor((lo + hi) / 2)",
+      "  mergeSort(lo, mid); mergeSort(mid + 1, hi)",
+      "  i = lo; j = mid + 1; buffer = []",
+      "  while i <= mid and j <= hi",
+      "    if a[i] <= a[j]: buffer.add(a[i]); i = i + 1",
+      "    else: buffer.add(a[j]); j = j + 1",
+      "  add the rest of the left or right half to buffer",
+      "  copy buffer back into a[lo..hi]"
+    ]
+  },
+  "quick": {
+    "name": "Quick Sort",
+    "category": "efficient",
+    "idea": "Pick a pivot, put smaller values left of it and larger right, then sort each side.",
+    "description": "Chooses a pivot (here: the last element of the range, Lomuto partition) and rearranges the range so smaller values come before it and the rest after it. The pivot then sits in its final position and both sides are sorted the same way. Very fast in practice, but a bad pivot (e.g. on already sorted input) gives O(n²). Recursion uses O(log n) stack on average, O(n) in the worst case.",
+    "steps": [
+      "Choose the last value of the range as the pivot (purple).",
+      "Walk through the range; every value smaller than the pivot is swapped to the left side.",
+      "Swap the pivot right after the smaller values: it is now final (green).",
+      "Repeat on the left side and on the right side (dimmed bars are outside the current range).",
+      "A range of one element is already final."
+    ],
+    "whenToUse": "General-purpose in-memory sorting; the basis of many library sorts. Avoid a fixed last-element pivot on sorted input.",
+    "complexity": { "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n²)", "space": "O(log n)" },
+    "stable": false,
+    "pseudocode": [
+      "quickSort(lo, hi):",
+      "  if lo >= hi: return",
+      "  pivot = a[hi]; i = lo",
+      "  for j = lo to hi - 1",
+      "    if a[j] < pivot",
+      "      swap(a[i], a[j]); i = i + 1",
+      "  swap(a[i], a[hi])   // pivot is final",
+      "  quickSort(lo, i - 1); quickSort(i + 1, hi)"
+    ]
+  },
+  "heap": {
+    "name": "Heap Sort",
+    "category": "efficient",
+    "idea": "Arrange the array as a max heap, then repeatedly move the maximum to the end.",
+    "description": "Treats the array as a binary tree (children of index i are 2i + 1 and 2i + 2). First it builds a max heap, where every parent is at least as large as its children, so the maximum is at index 0. Then it swaps the maximum to the end, shrinks the heap and repairs it with sift-down.",
+    "steps": [
+      "Build a max heap: sift every parent down, from the last parent up to the root.",
+      "Sift-down: compare a parent with its larger child and swap if the child is bigger.",
+      "The root (index 0) now holds the maximum: swap it with the last heap position.",
+      "That position is final (green); the heap shrinks by one.",
+      "Sift the new root down and repeat until the heap is empty."
+    ],
+    "whenToUse": "Guaranteed O(n log n) with O(1) extra memory. Usually slower than Quick Sort in practice and not stable.",
+    "complexity": { "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(1)" },
+    "stable": false,
+    "pseudocode": [
+      "for i = floor(n / 2) - 1 down to 0: siftDown(i, n)",
+      "for end = n - 1 down to 1",
+      "  swap(a[0], a[end])   // max goes to the end",
+      "  siftDown(0, end)",
+      "siftDown(root, size):",
+      "  while child = 2 * root + 1 < size",
+      "    if right child is larger: child = child + 1",
+      "    if a[root] >= a[child]: stop",
+      "    swap(a[root], a[child]); root = child"
+    ]
+  },
+  "counting": {
+    "name": "Counting Sort",
+    "category": "nonComparison",
+    "idea": "Count how many times each value appears, then write the values out in order.",
+    "description": "Does not compare keys with each other. It counts every value, turns the counts into positions with prefix sums, and places each value directly where it belongs. Fast when the range of values (k) is small compared to n. The min/max scan that sizes the counters is not counted as a sorting comparison.",
+    "steps": [
+      "Find the smallest and largest value: one counter per possible value.",
+      "Go through the array and count each value.",
+      "Prefix sums: each counter now says where its value ends in the output.",
+      "Go through the array from right to left and place each value at its position (this keeps it stable).",
+      "Copy the output back into the array."
+    ],
+    "whenToUse": "Integers (or keys) in a small range, e.g. ages, grades, the 10-100 values of this lab. Wasteful when the range is huge.",
+    "complexity": { "best": "O(n + k)", "average": "O(n + k)", "worst": "O(n + k)", "space": "O(n + k)" },
+    "stable": true,
+    "pseudocode": [
+      "min, max = smallest and largest value",
+      "count[v - min] = how many times v appears",
+      "prefix sums: count[k] = values <= min + k",
+      "for i = n - 1 down to 0   // right to left: stable",
+      "  v = a[i]; count[v - min] = count[v - min] - 1",
+      "  output[count[v - min]] = v",
+      "copy output back into a"
+    ]
+  },
+  "radix": {
+    "name": "Radix Sort (LSD)",
+    "category": "nonComparison",
+    "idea": "Sort by the last digit, then the tens digit, then the hundreds, using a stable counting pass each time.",
+    "description": "Least Significant Digit radix sort in base 10. Each pass groups the numbers by one digit with a stable counting sort. Because every pass is stable, the order from earlier digits is kept, so after the last digit the array is fully sorted. No key comparisons at all.",
+    "steps": [
+      "Start with the ones digit.",
+      "Count how many numbers have each digit 0-9.",
+      "Prefix sums give each digit group its position in the output.",
+      "Place the numbers right to left into their digit group (stable), then copy back.",
+      "Move to the next digit (tens, hundreds...) until the largest number has no more digits."
+    ],
+    "whenToUse": "Many integers or fixed-length keys (IDs, dates, strings of equal length). Cost grows with the number of digits d.",
+    "complexity": { "best": "O(d·(n + b))", "average": "O(d·(n + b))", "worst": "O(d·(n + b))", "space": "O(n + b)" },
+    "stable": true,
+    "pseudocode": [
+      "shift keys so the smallest is 0 (only if negatives)",
+      "for place = 1, 10, 100, ... while place <= max key",
+      "  count how many keys have each digit 0..9",
+      "  prefix sums turn counts into end positions",
+      "  for i = n - 1 down to 0: put a[i] in its digit group",
+      "  copy output back into a"
+    ]
+  }
+}

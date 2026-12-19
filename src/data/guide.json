@@ -1,0 +1,52 @@
+{
+  "categories": {
+    "simple": {
+      "label": "Simple sorts - O(n²)",
+      "description": "Easy to understand and to write. They compare and move neighbouring or nearby values, so the work grows with the square of n."
+    },
+    "efficient": {
+      "label": "Efficient sorts - O(n log n)",
+      "description": "Use smarter ideas (gaps, divide and conquer, heaps) so the work grows only a little faster than n."
+    },
+    "nonComparison": {
+      "label": "Non-comparison sorts - linear time",
+      "description": "Never compare two keys. They use the digits or the value of each key directly, so they can beat O(n log n) on integers."
+    }
+  },
+  "howToUse": [
+    "Pick an algorithm from the Algorithm menu. Read its key idea and steps in the panel on the right.",
+    "Press Next step a few times. Each step changes one thing, and the message above the bars explains it.",
+    "Watch the highlighted pseudocode line: it is the line the algorithm is executing.",
+    "Press Start to play automatically, Pause to stop, and change the speed with the Delay slider.",
+    "Press Reset to replay the same array with another algorithm, so the comparison is fair.",
+    "Press Shuffle for a new random array, or change the Array size (5-60)."
+  ],
+  "colors": [
+    { "state": "default", "label": "Untouched", "meaning": "Not involved in the current step." },
+    { "state": "comparing", "label": "Comparing", "meaning": "These values are being compared right now (one comparison)." },
+    { "state": "swapping", "label": "Swap / write", "meaning": "A value is being moved: a swap of two positions or a single write." },
+    { "state": "marked", "label": "Pivot / minimum / key", "meaning": "A special value: the current minimum, the insertion key, the pivot, or the value being counted." },
+    { "state": "finalized", "label": "Final position", "meaning": "This value will never move again. Insertion and Merge Sort only know this at the very end." },
+    { "state": "dimmed", "label": "Outside range", "meaning": "Merge, Quick, Heap and Cocktail Sort work on a part of the array; the rest is dimmed." }
+  ],
+  "concepts": [
+    { "term": "Comparison", "definition": "Checking which of two keys is smaller. Loop counters and index checks are not counted." },
+    { "term": "Swap", "definition": "Exchanging the values of two different positions. One swap counts as two writes." },
+    { "term": "Write", "definition": "Storing one value into the main array: a shift, a copy back from a buffer, or half of a swap." },
+    { "term": "Step", "definition": "One frame of the animation. It is not the same as a comparison or a swap." },
+    { "term": "Big-O", "definition": "How the work grows as n grows. O(n²) means 10 times more data needs about 100 times more work; O(n log n) about 33 times." },
+    { "term": "Best / average / worst case", "definition": "The cost on the most favourable input, on typical random input, and on the most unfavourable input." },
+    { "term": "Stable", "definition": "Equal keys keep their original order. Important when sorting records by a second key (e.g. first by name, then by city)." },
+    { "term": "In place", "definition": "Needs only O(1) extra memory (or a small stack). Merge Sort, Counting Sort and Radix Sort need extra buffers." },
+    { "term": "Divide and conquer", "definition": "Split the problem into smaller parts, solve each part, then combine the results (Merge Sort, Quick Sort)." },
+    { "term": "Lower bound", "definition": "Any sort that only compares keys needs about n log n comparisons in the worst case. Counting and Radix Sort avoid it because they never compare keys." }
+  ],
+  "experiments": [
+    "Run Bubble Sort, press Reset, then run Insertion Sort on the same array. Which needs fewer comparisons?",
+    "Set the size to 60 and look at the table below: compare the comparisons of Selection Sort and Merge Sort.",
+    "Why do Counting Sort and Radix Sort show 0 comparisons? Follow the messages step by step.",
+    "Watch Insertion Sort: why does nothing turn green before the end, while Selection Sort finalizes one value per pass?",
+    "Run Quick Sort and follow the dimmed bars: how does the active range shrink after every pivot?",
+    "In Heap Sort, find the children of index 0 and index 1 (2i + 1 and 2i + 2). Is every parent larger?"
+  ]
+}
