@@ -1,5 +1,9 @@
 # Algorithm Lab — Sorting Visualizer
 
+- **Τι κάνει:** Οπτικοποιεί βήμα προς βήμα 10 αλγορίθμους ταξινόμησης (μπάρες, χρώματα, μετρητές, ψευδοκώδικας) και τους εξηγεί με ενσωματωμένο οδηγό και πίνακα σύγκρισης.
+- **Hooks:** `useState` (επιλογές, dataset, cursor, status), `useEffect` (playback με `setTimeout` / `clearTimeout`), `useMemo` (παραγωγή των frames και του πίνακα σύγκρισης).
+- **Εκτέλεση:** `npm install` και `npm run dev`. Χωρίς backend, τα δεδομένα φορτώνονται από JSON.
+
 Εκπαιδευτική single-page εφαρμογή React που οπτικοποιεί 10 αλγορίθμους ταξινόμησης βήμα προς βήμα
 και εξηγεί πώς δουλεύει ο καθένας. Εργασία React για το Coding Factory.
 
