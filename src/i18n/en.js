@@ -61,7 +61,7 @@ export default {
   'guide.concepts': 'Key concepts',
   'guide.compareAll': 'All algorithms on this array',
   'guide.compareText':
-    'Every algorithm sorted the current array behind the scenes. Click a name to watch it. Press Shuffle or change the size and the numbers update.',
+    'Every algorithm sorted the current array behind the scenes. Click a name to watch it. Press Shuffle or change the size and the numbers update. Writes count only the main array, not the helper buffers of Merge, Counting and Radix Sort.',
   'guide.experiments': 'Experiments to try',
   'guide.colAlgorithm': 'Algorithm',
   'guide.colType': 'Type',

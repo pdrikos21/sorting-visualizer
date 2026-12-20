@@ -352,8 +352,8 @@
       "el": "Οργανώνουμε τον πίνακα σε max heap και μετά μετακινούμε επανειλημμένα το μέγιστο στο τέλος."
     },
     "description": {
-      "en": "Treats the array as a binary tree (children of index i are 2i + 1 and 2i + 2). First it builds a max heap, where every parent is at least as large as its children, so the maximum is at index 0. Then it swaps the maximum to the end, shrinks the heap and repairs it with sift-down.",
-      "el": "Βλέπει τον πίνακα ως δυαδικό δέντρο (τα παιδιά της θέσης i είναι οι 2i + 1 και 2i + 2). Πρώτα χτίζει ένα max heap, όπου κάθε γονέας είναι τουλάχιστον όσο μεγάλος είναι τα παιδιά του, οπότε το μέγιστο βρίσκεται στη θέση 0. Μετά αντιμεταθέτει το μέγιστο στο τέλος, μικραίνει το heap και το επιδιορθώνει με sift-down."
+      "en": "Treats the array as a binary tree (children of index i are 2i + 1 and 2i + 2). First it builds a max heap, where every parent is at least as large as its children, so the maximum is at index 0. Then it swaps the maximum to the end, shrinks the heap and repairs it with sift-down. Building the heap takes only O(n); the O(n log n) comes from the n sift-downs that follow. The best case O(n log n) assumes distinct keys: if all keys are equal, every sift-down stops at once and the sort takes O(n). Space is O(1) because sift-down is a loop, not recursion.",
+      "el": "Βλέπει τον πίνακα ως δυαδικό δέντρο (τα παιδιά της θέσης i είναι οι 2i + 1 και 2i + 2). Πρώτα χτίζει ένα max heap, όπου κάθε γονέας είναι τουλάχιστον όσο μεγάλος είναι τα παιδιά του, οπότε το μέγιστο βρίσκεται στη θέση 0. Μετά αντιμεταθέτει το μέγιστο στο τέλος, μικραίνει το heap και το επιδιορθώνει με sift-down. Το χτίσιμο του heap κοστίζει μόνο O(n)· το O(n log n) προέρχεται από τα n sift-down που ακολουθούν. Η καλύτερη περίπτωση O(n log n) προϋποθέτει διαφορετικά κλειδιά: αν όλα τα κλειδιά είναι ίσα, κάθε sift-down σταματά αμέσως και η ταξινόμηση κοστίζει O(n). Ο χώρος είναι O(1) επειδή το sift-down είναι βρόχος και όχι αναδρομή."
     },
     "steps": {
       "en": [
@@ -402,8 +402,8 @@
       "el": "Μετράμε πόσες φορές εμφανίζεται κάθε τιμή και μετά γράφουμε τις τιμές με τη σειρά."
     },
     "description": {
-      "en": "Does not compare keys with each other. It counts every value, turns the counts into positions with prefix sums, and places each value directly where it belongs. Fast when the range of values (k) is small compared to n. The min/max scan that sizes the counters is not counted as a sorting comparison.",
-      "el": "Δεν συγκρίνει κλειδιά μεταξύ τους. Μετρά κάθε τιμή, μετατρέπει τις μετρήσεις σε θέσεις με αθροίσματα προθέματος και βάζει κάθε τιμή απευθείας εκεί που ανήκει. Γρήγορος όταν το εύρος των τιμών (k) είναι μικρό σε σχέση με το n. Η σάρωση min/max που ορίζει το πλήθος των μετρητών δεν μετράει ως σύγκριση ταξινόμησης."
+      "en": "Does not compare keys with each other. It counts every value, turns the counts into positions with prefix sums, and places each value directly where it belongs. Fast when the range of values (k) is small compared to n. The min/max scan that sizes the counters is not counted as a sorting comparison. This lab uses the stable version with an output array, which is why it needs O(n + k) extra space and keeps equal keys in their original order.",
+      "el": "Δεν συγκρίνει κλειδιά μεταξύ τους. Μετρά κάθε τιμή, μετατρέπει τις μετρήσεις σε θέσεις με αθροίσματα προθέματος και βάζει κάθε τιμή απευθείας εκεί που ανήκει. Γρήγορος όταν το εύρος των τιμών (k) είναι μικρό σε σχέση με το n. Η σάρωση min/max που ορίζει το πλήθος των μετρητών δεν μετράει ως σύγκριση ταξινόμησης. Το lab χρησιμοποιεί την ευσταθή εκδοχή με πίνακα εξόδου· για τον λόγο αυτό χρειάζεται O(n + k) επιπλέον χώρο και κρατά τα ίσα κλειδιά στην αρχική τους σειρά."
     },
     "steps": {
       "en": [
@@ -450,8 +450,8 @@
       "el": "Ταξινομούμε με βάση το τελευταίο ψηφίο, μετά το ψηφίο των δεκάδων, μετά των εκατοντάδων, με ένα ευσταθές πέρασμα μέτρησης κάθε φορά."
     },
     "description": {
-      "en": "Least Significant Digit radix sort in base 10. Each pass groups the numbers by one digit with a stable counting sort. Because every pass is stable, the order from earlier digits is kept, so after the last digit the array is fully sorted. No key comparisons at all.",
-      "el": "Radix sort ξεκινώντας από το λιγότερο σημαντικό ψηφίο (LSD), στο δεκαδικό σύστημα. Κάθε πέρασμα ομαδοποιεί τους αριθμούς με βάση ένα ψηφίο με ευσταθή counting sort. Επειδή κάθε πέρασμα είναι ευσταθές, η σειρά από τα προηγούμενα ψηφία διατηρείται, οπότε μετά το τελευταίο ψηφίο ο πίνακας είναι πλήρως ταξινομημένος. Καμία σύγκριση κλειδιών."
+      "en": "Least Significant Digit radix sort in base 10. Each pass groups the numbers by one digit with a stable counting sort. Because every pass is stable, the order from earlier digits is kept, so after the last digit the array is fully sorted. No key comparisons at all. Each pass costs O(n + b) with base b = 10, so the total is O(d·(n + b)): linear only when the number of digits d is small.",
+      "el": "Radix sort ξεκινώντας από το λιγότερο σημαντικό ψηφίο (LSD), στο δεκαδικό σύστημα. Κάθε πέρασμα ομαδοποιεί τους αριθμούς με βάση ένα ψηφίο με ευσταθή counting sort. Επειδή κάθε πέρασμα είναι ευσταθές, η σειρά από τα προηγούμενα ψηφία διατηρείται, οπότε μετά το τελευταίο ψηφίο ο πίνακας είναι πλήρως ταξινομημένος. Καμία σύγκριση κλειδιών. Κάθε πέρασμα κοστίζει O(n + b) με βάση b = 10, άρα συνολικά O(d·(n + b)): γραμμικό μόνο όταν το πλήθος των ψηφίων d είναι μικρό."
     },
     "steps": {
       "en": [

@@ -22,12 +22,12 @@
     },
     "nonComparison": {
       "label": {
-        "en": "Non-comparison sorts - linear time",
-        "el": "Χωρίς συγκρίσεις - γραμμικός χρόνος"
+        "en": "Non-comparison sorts - O(n + k)",
+        "el": "Χωρίς συγκρίσεις - O(n + k)"
       },
       "description": {
-        "en": "Never compare two keys. They use the digits or the value of each key directly, so they can beat O(n log n) on integers.",
-        "el": "Δεν συγκρίνουν ποτέ δύο κλειδιά. Χρησιμοποιούν απευθείας τα ψηφία ή την τιμή κάθε κλειδιού, οπότε μπορούν να ξεπεράσουν το O(n log n) σε ακεραίους."
+        "en": "Never compare two keys. They use the digits or the value of each key directly, so they can beat the O(n log n) limit of comparison sorts. This is linear time only under conditions: for Counting Sort the value range k must be small compared to n, for Radix Sort the number of digits d must be small (a constant).",
+        "el": "Δεν συγκρίνουν ποτέ δύο κλειδιά. Χρησιμοποιούν απευθείας τα ψηφία ή την τιμή κάθε κλειδιού, οπότε μπορούν να ξεπεράσουν το όριο O(n log n) των αλγορίθμων με συγκρίσεις. Αυτό είναι γραμμικός χρόνος μόνο υπό προϋποθέσεις: στον Counting Sort το εύρος των τιμών k πρέπει να είναι μικρό σε σχέση με το n, στον Radix Sort το πλήθος των ψηφίων d πρέπει να είναι μικρό (σταθερό)."
       }
     }
   },
@@ -144,8 +144,8 @@
         "el": "Εγγραφή (write)"
       },
       "definition": {
-        "en": "Storing one value into the main array: a shift, a copy back from a buffer, or half of a swap.",
-        "el": "Αποθήκευση μίας τιμής στον κύριο πίνακα: μια μετακίνηση, μια αντιγραφή από buffer ή το μισό μιας αντιμετάθεσης."
+        "en": "Storing one value into the main array: a shift, a copy back from a buffer, or half of a swap. Writes into helper buffers (Merge, Counting and Radix Sort) are not counted, so those algorithms really do more memory work than the counter shows.",
+        "el": "Αποθήκευση μίας τιμής στον κύριο πίνακα: μια μετακίνηση, μια αντιγραφή από buffer ή το μισό μιας αντιμετάθεσης. Οι εγγραφές σε βοηθητικούς buffers (Merge, Counting και Radix Sort) δεν μετρώνται, οπότε αυτοί οι αλγόριθμοι κάνουν στην πραγματικότητα περισσότερη δουλειά στη μνήμη από όση δείχνει ο μετρητής."
       }
     },
     {
