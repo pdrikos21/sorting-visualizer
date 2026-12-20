@@ -1,5 +1,7 @@
 # Algorithm Lab — Sorting Visualizer
 
+**Live demo:** https://pdrikos21.github.io/sorting-visualizer/
+
 - **Τι κάνει:** Οπτικοποιεί βήμα προς βήμα 10 αλγορίθμους ταξινόμησης (μπάρες, χρώματα, μετρητές, ψευδοκώδικας) και τους εξηγεί με ενσωματωμένο οδηγό και πίνακα σύγκρισης, στα **αγγλικά και στα ελληνικά**.
 - **Hooks:** `useState` (επιλογές, dataset, cursor, status, γλώσσα), `useEffect` (playback με `setTimeout` / `clearTimeout`, αποθήκευση γλώσσας), `useMemo` (παραγωγή των frames, πίνακα σύγκρισης και μεταφράσεων), `useContext` (η γλώσσα φτάνει σε όλα τα components).
 - **Εκτέλεση:** `npm install` και `npm run dev`. Χωρίς backend· τα δεδομένα φορτώνονται από JSON.
