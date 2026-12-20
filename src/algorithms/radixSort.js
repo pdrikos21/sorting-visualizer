@@ -1,6 +1,7 @@
-import { createRecorder } from './recorder.js';
+import { createRecorder, msg } from './recorder.js';
 
-const PLACE_NAMES = { 1: 'ones', 10: 'tens', 100: 'hundreds', 1000: 'thousands' };
+// Digit place names are translated: msg.place.1 = "ones", msg.place.10 = "tens" ...
+const PLACES = [1, 10, 100, 1000];
 
 // LSD Radix Sort, base 10. One stable counting pass per digit, from the
 // least significant digit to the most significant one. No key comparisons.
@@ -21,25 +22,25 @@ export function radixSort(input) {
   const offset = Math.min(0, ...a);
   const maxKey = Math.max(...a) - offset;
   if (offset < 0) {
-    rec.note('radix', { message: `Negative values: shift every key by ${-offset} so the smallest is 0`, line: 1 });
+    rec.note('radix', { message: msg('msg.radixShift', { shift: -offset }), line: 1 });
   }
 
-  for (let place = 1; place <= maxKey; place *= 10) {
-    const placeName = PLACE_NAMES[place] ?? `${place}s`;
-    const digitOf = (value) => Math.floor((value - offset) / place) % 10;
-    rec.note('radix', { message: `New pass: sort by the ${placeName} digit`, line: 2 });
+  for (let placeValue = 1; placeValue <= maxKey; placeValue *= 10) {
+    const place = PLACES.includes(placeValue) ? msg(`msg.place.${placeValue}`) : msg('msg.place.other', { value: placeValue });
+    const digitOf = (value) => Math.floor((value - offset) / placeValue) % 10;
+    rec.note('radix', { message: msg('msg.radixPass', { place }), line: 2 });
 
     // 1) Count how many keys have each digit 0..9.
     const count = new Array(10).fill(0);
     for (let i = 0; i < n; i++) {
       const digit = digitOf(a[i]);
       count[digit] += 1;
-      rec.note('radix', { active: [i], message: `${a[i]}: ${placeName} digit is ${digit}`, line: 3 });
+      rec.note('radix', { active: [i], message: msg('msg.radixDigit', { value: a[i], place, digit }), line: 3 });
     }
 
     // 2) Prefix sums turn the counts into end positions.
     for (let d = 1; d < 10; d++) count[d] += count[d - 1];
-    rec.note('radix', { message: 'Prefix sums: each digit now knows where its group ends', line: 4 });
+    rec.note('radix', { message: msg('msg.radixPrefix'), line: 4 });
 
     // 3) Right to left into the output keeps the previous passes' order (stable).
     const output = new Array(n);
@@ -49,14 +50,14 @@ export function radixSort(input) {
       output[count[digit]] = a[i];
       rec.note('radix', {
         active: [i],
-        message: `Put ${a[i]} in the digit-${digit} group at output position ${count[digit]}`,
+        message: msg('msg.radixPlace', { value: a[i], digit, position: count[digit] }),
         line: 5,
       });
     }
 
     // 4) Copy back: the array is now sorted by all digits seen so far.
     output.forEach((value, index) => {
-      rec.write(index, value, { message: `Copy ${value} back to index ${index}`, line: 6 });
+      rec.write(index, value, { message: msg('msg.copyBack', { value, index }), line: 6 });
     });
   }
 

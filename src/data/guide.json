@@ -1,52 +1,240 @@
 {
   "categories": {
     "simple": {
-      "label": "Simple sorts - O(n²)",
-      "description": "Easy to understand and to write. They compare and move neighbouring or nearby values, so the work grows with the square of n."
+      "label": {
+        "en": "Simple sorts - O(n²)",
+        "el": "Απλοί αλγόριθμοι - O(n²)"
+      },
+      "description": {
+        "en": "Easy to understand and to write. They compare and move neighbouring or nearby values, so the work grows with the square of n.",
+        "el": "Εύκολοι στην κατανόηση και στην υλοποίηση. Συγκρίνουν και μετακινούν γειτονικές ή κοντινές τιμές, οπότε η δουλειά μεγαλώνει με το τετράγωνο του n."
+      }
     },
     "efficient": {
-      "label": "Efficient sorts - O(n log n)",
-      "description": "Use smarter ideas (gaps, divide and conquer, heaps) so the work grows only a little faster than n."
+      "label": {
+        "en": "Efficient sorts - O(n log n)",
+        "el": "Αποδοτικοί αλγόριθμοι - O(n log n)"
+      },
+      "description": {
+        "en": "Use smarter ideas (gaps, divide and conquer, heaps) so the work grows only a little faster than n.",
+        "el": "Χρησιμοποιούν πιο έξυπνες ιδέες (κενά, διαίρει και βασίλευε, heaps), οπότε η δουλειά μεγαλώνει μόνο λίγο πιο γρήγορα από το n."
+      }
     },
     "nonComparison": {
-      "label": "Non-comparison sorts - linear time",
-      "description": "Never compare two keys. They use the digits or the value of each key directly, so they can beat O(n log n) on integers."
+      "label": {
+        "en": "Non-comparison sorts - linear time",
+        "el": "Χωρίς συγκρίσεις - γραμμικός χρόνος"
+      },
+      "description": {
+        "en": "Never compare two keys. They use the digits or the value of each key directly, so they can beat O(n log n) on integers.",
+        "el": "Δεν συγκρίνουν ποτέ δύο κλειδιά. Χρησιμοποιούν απευθείας τα ψηφία ή την τιμή κάθε κλειδιού, οπότε μπορούν να ξεπεράσουν το O(n log n) σε ακεραίους."
+      }
     }
   },
-  "howToUse": [
-    "Pick an algorithm from the Algorithm menu. Read its key idea and steps in the panel on the right.",
-    "Press Next step a few times. Each step changes one thing, and the message above the bars explains it.",
-    "Watch the highlighted pseudocode line: it is the line the algorithm is executing.",
-    "Press Start to play automatically, Pause to stop, and change the speed with the Delay slider.",
-    "Press Reset to replay the same array with another algorithm, so the comparison is fair.",
-    "Press Shuffle for a new random array, or change the Array size (5-60)."
-  ],
+  "howToUse": {
+    "en": [
+      "Pick an algorithm from the Algorithm menu. Read its key idea and steps in the panel on the right.",
+      "Press Next step a few times. Each step changes one thing, and the message above the bars explains it.",
+      "Watch the highlighted pseudocode line: it is the line the algorithm is executing.",
+      "Press Start to play automatically, Pause to stop, and change the speed with the Delay slider.",
+      "Press Reset to replay the same array with another algorithm, so the comparison is fair.",
+      "Press Shuffle for a new random array, or change the Array size (5-60)."
+    ],
+    "el": [
+      "Διαλέξτε αλγόριθμο από το μενού «Αλγόριθμος». Διαβάστε τη βασική ιδέα και τα βήματά του στο πάνελ δεξιά.",
+      "Πατήστε «Επόμενο βήμα» μερικές φορές. Κάθε βήμα αλλάζει ένα πράγμα και το μήνυμα πάνω από τις μπάρες το εξηγεί.",
+      "Προσέξτε τη φωτισμένη γραμμή του ψευδοκώδικα: είναι η γραμμή που εκτελεί ο αλγόριθμος.",
+      "Πατήστε «Έναρξη» για αυτόματη αναπαραγωγή, «Παύση» για να σταματήσει, και αλλάξτε την ταχύτητα με τον δρομέα «Καθυστέρηση».",
+      "Πατήστε «Επαναφορά» για να ξανατρέξετε τον ίδιο πίνακα με άλλον αλγόριθμο, ώστε η σύγκριση να είναι δίκαιη.",
+      "Πατήστε «Ανακάτεμα» για νέο τυχαίο πίνακα ή αλλάξτε το «Μέγεθος πίνακα» (5-60)."
+    ]
+  },
   "colors": [
-    { "state": "default", "label": "Untouched", "meaning": "Not involved in the current step." },
-    { "state": "comparing", "label": "Comparing", "meaning": "These values are being compared right now (one comparison)." },
-    { "state": "swapping", "label": "Swap / write", "meaning": "A value is being moved: a swap of two positions or a single write." },
-    { "state": "marked", "label": "Pivot / minimum / key", "meaning": "A special value: the current minimum, the insertion key, the pivot, or the value being counted." },
-    { "state": "finalized", "label": "Final position", "meaning": "This value will never move again. Insertion and Merge Sort only know this at the very end." },
-    { "state": "dimmed", "label": "Outside range", "meaning": "Merge, Quick, Heap and Cocktail Sort work on a part of the array; the rest is dimmed." }
+    {
+      "state": "default",
+      "label": {
+        "en": "Untouched",
+        "el": "Ανέγγιχτο"
+      },
+      "meaning": {
+        "en": "Not involved in the current step.",
+        "el": "Δεν συμμετέχει στο τρέχον βήμα."
+      }
+    },
+    {
+      "state": "comparing",
+      "label": {
+        "en": "Comparing",
+        "el": "Σύγκριση"
+      },
+      "meaning": {
+        "en": "These values are being compared right now (one comparison).",
+        "el": "Αυτές οι τιμές συγκρίνονται τώρα (μία σύγκριση)."
+      }
+    },
+    {
+      "state": "swapping",
+      "label": {
+        "en": "Swap / write",
+        "el": "Αντιμετάθεση / εγγραφή"
+      },
+      "meaning": {
+        "en": "A value is being moved: a swap of two positions or a single write.",
+        "el": "Μια τιμή μετακινείται: αντιμετάθεση δύο θέσεων ή μία εγγραφή."
+      }
+    },
+    {
+      "state": "marked",
+      "label": {
+        "en": "Pivot / minimum / key",
+        "el": "Pivot / ελάχιστο / κλειδί"
+      },
+      "meaning": {
+        "en": "A special value: the current minimum, the insertion key, the pivot, or the value being counted.",
+        "el": "Μια ειδική τιμή: το τρέχον ελάχιστο, το κλειδί του insertion, το pivot ή η τιμή που μετράμε."
+      }
+    },
+    {
+      "state": "finalized",
+      "label": {
+        "en": "Final position",
+        "el": "Οριστική θέση"
+      },
+      "meaning": {
+        "en": "This value will never move again. Insertion and Merge Sort only know this at the very end.",
+        "el": "Αυτή η τιμή δεν θα μετακινηθεί ποτέ ξανά. Ο Insertion και ο Merge Sort το ξέρουν μόνο στο τέλος."
+      }
+    },
+    {
+      "state": "dimmed",
+      "label": {
+        "en": "Outside range",
+        "el": "Εκτός τμήματος"
+      },
+      "meaning": {
+        "en": "Merge, Quick, Heap and Cocktail Sort work on a part of the array; the rest is dimmed.",
+        "el": "Οι Merge, Quick, Heap και Cocktail Sort δουλεύουν σε ένα κομμάτι του πίνακα· το υπόλοιπο σκουραίνει."
+      }
+    }
   ],
   "concepts": [
-    { "term": "Comparison", "definition": "Checking which of two keys is smaller. Loop counters and index checks are not counted." },
-    { "term": "Swap", "definition": "Exchanging the values of two different positions. One swap counts as two writes." },
-    { "term": "Write", "definition": "Storing one value into the main array: a shift, a copy back from a buffer, or half of a swap." },
-    { "term": "Step", "definition": "One frame of the animation. It is not the same as a comparison or a swap." },
-    { "term": "Big-O", "definition": "How the work grows as n grows. O(n²) means 10 times more data needs about 100 times more work; O(n log n) about 33 times." },
-    { "term": "Best / average / worst case", "definition": "The cost on the most favourable input, on typical random input, and on the most unfavourable input." },
-    { "term": "Stable", "definition": "Equal keys keep their original order. Important when sorting records by a second key (e.g. first by name, then by city)." },
-    { "term": "In place", "definition": "Needs only O(1) extra memory (or a small stack). Merge Sort, Counting Sort and Radix Sort need extra buffers." },
-    { "term": "Divide and conquer", "definition": "Split the problem into smaller parts, solve each part, then combine the results (Merge Sort, Quick Sort)." },
-    { "term": "Lower bound", "definition": "Any sort that only compares keys needs about n log n comparisons in the worst case. Counting and Radix Sort avoid it because they never compare keys." }
+    {
+      "term": {
+        "en": "Comparison",
+        "el": "Σύγκριση (comparison)"
+      },
+      "definition": {
+        "en": "Checking which of two keys is smaller. Loop counters and index checks are not counted.",
+        "el": "Έλεγχος ποιο από δύο κλειδιά είναι μικρότερο. Οι μετρητές βρόχων και οι έλεγχοι θέσεων δεν μετράνε."
+      }
+    },
+    {
+      "term": {
+        "en": "Swap",
+        "el": "Αντιμετάθεση (swap)"
+      },
+      "definition": {
+        "en": "Exchanging the values of two different positions. One swap counts as two writes.",
+        "el": "Ανταλλαγή των τιμών δύο διαφορετικών θέσεων. Μία αντιμετάθεση μετρά ως δύο εγγραφές."
+      }
+    },
+    {
+      "term": {
+        "en": "Write",
+        "el": "Εγγραφή (write)"
+      },
+      "definition": {
+        "en": "Storing one value into the main array: a shift, a copy back from a buffer, or half of a swap.",
+        "el": "Αποθήκευση μίας τιμής στον κύριο πίνακα: μια μετακίνηση, μια αντιγραφή από buffer ή το μισό μιας αντιμετάθεσης."
+      }
+    },
+    {
+      "term": {
+        "en": "Step",
+        "el": "Βήμα (step)"
+      },
+      "definition": {
+        "en": "One frame of the animation. It is not the same as a comparison or a swap.",
+        "el": "Ένα καρέ της κίνησης. Δεν είναι το ίδιο με μια σύγκριση ή μια αντιμετάθεση."
+      }
+    },
+    {
+      "term": {
+        "en": "Big-O",
+        "el": "Συμβολισμός Big-O"
+      },
+      "definition": {
+        "en": "How the work grows as n grows. O(n²) means 10 times more data needs about 100 times more work; O(n log n) about 33 times.",
+        "el": "Πώς μεγαλώνει η δουλειά καθώς μεγαλώνει το n. O(n²) σημαίνει ότι 10 φορές περισσότερα δεδομένα θέλουν περίπου 100 φορές περισσότερη δουλειά· με O(n log n) περίπου 33 φορές."
+      }
+    },
+    {
+      "term": {
+        "en": "Best / average / worst case",
+        "el": "Καλύτερη / μέση / χειρότερη περίπτωση"
+      },
+      "definition": {
+        "en": "The cost on the most favourable input, on typical random input, and on the most unfavourable input.",
+        "el": "Το κόστος στην πιο ευνοϊκή είσοδο, σε μια τυπική τυχαία είσοδο και στην πιο δυσμενή είσοδο."
+      }
+    },
+    {
+      "term": {
+        "en": "Stable",
+        "el": "Ευσταθής (stable)"
+      },
+      "definition": {
+        "en": "Equal keys keep their original order. Important when sorting records by a second key (e.g. first by name, then by city).",
+        "el": "Τα ίσα κλειδιά κρατούν την αρχική τους σειρά. Σημαντικό όταν ταξινομούμε εγγραφές με δεύτερο κλειδί (π.χ. πρώτα κατά όνομα, μετά κατά πόλη)."
+      }
+    },
+    {
+      "term": {
+        "en": "In place",
+        "el": "Επί τόπου (in place)"
+      },
+      "definition": {
+        "en": "Needs only O(1) extra memory (or a small stack). Merge Sort, Counting Sort and Radix Sort need extra buffers.",
+        "el": "Χρειάζεται μόνο O(1) επιπλέον μνήμη (ή μια μικρή στοίβα). Οι Merge, Counting και Radix Sort χρειάζονται επιπλέον buffers."
+      }
+    },
+    {
+      "term": {
+        "en": "Divide and conquer",
+        "el": "Διαίρει και βασίλευε"
+      },
+      "definition": {
+        "en": "Split the problem into smaller parts, solve each part, then combine the results (Merge Sort, Quick Sort).",
+        "el": "Χωρίζουμε το πρόβλημα σε μικρότερα κομμάτια, λύνουμε το καθένα και συνδυάζουμε τα αποτελέσματα (Merge Sort, Quick Sort)."
+      }
+    },
+    {
+      "term": {
+        "en": "Lower bound",
+        "el": "Κάτω φράγμα (lower bound)"
+      },
+      "definition": {
+        "en": "Any sort that only compares keys needs about n log n comparisons in the worst case. Counting and Radix Sort avoid it because they never compare keys.",
+        "el": "Κάθε ταξινόμηση που μόνο συγκρίνει κλειδιά χρειάζεται περίπου n log n συγκρίσεις στη χειρότερη περίπτωση. Οι Counting και Radix Sort το παρακάμπτουν επειδή δεν συγκρίνουν ποτέ κλειδιά."
+      }
+    }
   ],
-  "experiments": [
-    "Run Bubble Sort, press Reset, then run Insertion Sort on the same array. Which needs fewer comparisons?",
-    "Set the size to 60 and look at the table below: compare the comparisons of Selection Sort and Merge Sort.",
-    "Why do Counting Sort and Radix Sort show 0 comparisons? Follow the messages step by step.",
-    "Watch Insertion Sort: why does nothing turn green before the end, while Selection Sort finalizes one value per pass?",
-    "Run Quick Sort and follow the dimmed bars: how does the active range shrink after every pivot?",
-    "In Heap Sort, find the children of index 0 and index 1 (2i + 1 and 2i + 2). Is every parent larger?"
-  ]
+  "experiments": {
+    "en": [
+      "Run Bubble Sort, press Reset, then run Insertion Sort on the same array. Which needs fewer comparisons?",
+      "Set the size to 60 and look at the table below: compare the comparisons of Selection Sort and Merge Sort.",
+      "Why do Counting Sort and Radix Sort show 0 comparisons? Follow the messages step by step.",
+      "Watch Insertion Sort: why does nothing turn green before the end, while Selection Sort finalizes one value per pass?",
+      "Run Quick Sort and follow the dimmed bars: how does the active range shrink after every pivot?",
+      "In Heap Sort, find the children of index 0 and index 1 (2i + 1 and 2i + 2). Is every parent larger?"
+    ],
+    "el": [
+      "Τρέξτε τον Bubble Sort, πατήστε «Επαναφορά» και μετά τρέξτε τον Insertion Sort στον ίδιο πίνακα. Ποιος χρειάζεται λιγότερες συγκρίσεις;",
+      "Βάλτε μέγεθος 60 και κοιτάξτε τον παρακάτω πίνακα: συγκρίνετε τις συγκρίσεις του Selection Sort και του Merge Sort.",
+      "Γιατί ο Counting Sort και ο Radix Sort δείχνουν 0 συγκρίσεις; Ακολουθήστε τα μηνύματα βήμα προς βήμα.",
+      "Παρακολουθήστε τον Insertion Sort: γιατί τίποτα δεν γίνεται πράσινο πριν από το τέλος, ενώ ο Selection Sort οριστικοποιεί μία τιμή σε κάθε πέρασμα;",
+      "Τρέξτε τον Quick Sort και ακολουθήστε τις σκοτεινές μπάρες: πώς μικραίνει το ενεργό τμήμα μετά από κάθε pivot;",
+      "Στον Heap Sort, βρείτε τα παιδιά των θέσεων 0 και 1 (2i + 1 και 2i + 2). Είναι κάθε γονέας μεγαλύτερος;"
+    ]
+  }
 }

@@ -1,4 +1,4 @@
-import { createRecorder } from './recorder.js';
+import { createRecorder, msg } from './recorder.js';
 
 // Bubble Sort with early exit.
 // Pseudocode line numbers match src/data/algorithmInfo.json.
@@ -13,21 +13,21 @@ export function bubbleSort(input) {
     let swapped = false;
 
     for (let j = 0; j < n - 1 - pass; j++) {
-      rec.compare([j, j + 1], { message: `Compare ${a[j]} and ${a[j + 1]}`, line: 4 });
+      rec.compare([j, j + 1], { message: msg('msg.compare', { a: a[j], b: a[j + 1] }), line: 4 });
 
       // Strict ">" keeps equal keys in place, so the sort stays stable.
       if (a[j] > a[j + 1]) {
-        rec.swap(j, j + 1, { message: `Swap ${a[j]} and ${a[j + 1]}`, line: 5 });
+        rec.swap(j, j + 1, { message: msg('msg.swap', { a: a[j], b: a[j + 1] }), line: 5 });
         swapped = true;
       }
     }
 
     // After each pass the largest unsorted value has bubbled to the end.
     const last = n - 1 - pass;
-    rec.mark([last], { message: `${a[last]} is in its final position`, line: 6 });
+    rec.mark([last], { message: msg('msg.final', { value: a[last] }), line: 6 });
 
     if (!swapped) {
-      rec.complete('No swaps in this pass: the array is sorted (early exit)', 7);
+      rec.complete(msg('msg.earlyExitPass'), 7);
       return rec.frames;
     }
   }

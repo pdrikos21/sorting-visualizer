@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import LanguageSwitch from './components/LanguageSwitch.jsx';
 import ControlPanel from './components/ControlPanel.jsx';
 import ArrayVisualizer from './components/ArrayVisualizer.jsx';
 import Statistics from './components/Statistics.jsx';
@@ -7,6 +8,8 @@ import Guide from './components/Guide.jsx';
 import { ALGORITHMS, compareAll, generateArray } from './algorithms/index.js';
 import algorithmInfo from './data/algorithmInfo.json';
 import guide from './data/guide.json';
+import { I18nContext } from './i18n/I18nContext.js';
+import { initialLanguage, localized, saveLanguage, translate } from './i18n/index.js';
 
 const DEFAULT_SIZE = 20;
 const DEFAULT_SPEED = 300; // ms per step
@@ -20,6 +23,24 @@ export default function App() {
   const [speed, setSpeed] = useState(DEFAULT_SPEED);
   const [cursor, setCursor] = useState(0);
   const [status, setStatus] = useState('idle'); // idle | running | paused | completed
+  const [language, setLanguage] = useState(initialLanguage); // interface language: en | el
+
+  // Translation helpers shared with every component through context.
+  // t(key, params) translates interface texts; l(value) picks the language of { en, el } JSON content.
+  const i18n = useMemo(
+    () => ({
+      language,
+      t: (key, params) => translate(language, key, params),
+      l: (value) => localized(language, value),
+    }),
+    [language],
+  );
+
+  // Remember the choice and tell the browser (screen readers, Greek upper-case rules).
+  useEffect(() => {
+    saveLanguage(language);
+    document.documentElement.lang = language;
+  }, [language]);
 
   // All frames are computed once per (algorithm, dataset) pair.
   const frames = useMemo(() => ALGORITHMS[algorithm](initialArray), [algorithm, initialArray]);
@@ -93,62 +114,67 @@ export default function App() {
   }
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>
-          Algorithm Lab <span className="app-subtitle">Sorting Visualizer</span>
-        </h1>
-        <span className={`status-badge status-${status}`}>{status}</span>
-      </header>
+    <I18nContext.Provider value={i18n}>
+      <div className="app">
+        <header className="app-header">
+          <h1>
+            Algorithm Lab <span className="app-subtitle">{i18n.t('app.subtitle')}</span>
+          </h1>
+          <div className="header-tools">
+            <LanguageSwitch onChange={setLanguage} />
+            <span className={`status-badge status-${status}`}>{i18n.t(`status.${status}`)}</span>
+          </div>
+        </header>
 
-      <ControlPanel
-        algorithms={algorithmInfo}
-        categories={guide.categories}
-        algorithm={algorithm}
-        size={size}
-        speed={speed}
-        status={status}
-        onStart={handleStart}
-        onPause={handlePause}
-        onNext={handleNext}
-        onReset={handleReset}
-        onShuffle={handleShuffle}
-        onAlgorithmChange={handleAlgorithmChange}
-        onSizeChange={handleSizeChange}
-        onSpeedChange={handleSpeedChange}
-      />
-
-      <main className="layout">
-        <ArrayVisualizer
-          values={frame.values}
-          operation={frame.operation}
-          activeIndices={frame.activeIndices}
-          markedIndices={frame.markedIndices}
-          finalizedIndices={frame.finalizedIndices}
-          range={frame.range}
-          message={frame.message}
-          legend={guide.colors}
+        <ControlPanel
+          algorithms={algorithmInfo}
+          categories={guide.categories}
+          algorithm={algorithm}
+          size={size}
+          speed={speed}
+          status={status}
+          onStart={handleStart}
+          onPause={handlePause}
+          onNext={handleNext}
+          onReset={handleReset}
+          onShuffle={handleShuffle}
+          onAlgorithmChange={handleAlgorithmChange}
+          onSizeChange={handleSizeChange}
+          onSpeedChange={handleSpeedChange}
         />
 
-        <aside className="sidebar">
-          <Statistics
-            comparisons={frame.comparisons}
-            swaps={frame.swaps}
-            writes={frame.writes}
-            currentStep={cursor}
-            totalSteps={lastIndex}
+        <main className="layout">
+          <ArrayVisualizer
+            values={frame.values}
+            operation={frame.operation}
+            activeIndices={frame.activeIndices}
+            markedIndices={frame.markedIndices}
+            finalizedIndices={frame.finalizedIndices}
+            range={frame.range}
+            message={frame.message}
+            legend={guide.colors}
           />
-          <AlgorithmInfo metadata={algorithmInfo[algorithm]} activeLine={frame.pseudocodeLine} />
-        </aside>
-      </main>
 
-      <Guide
-        guide={guide}
-        algorithms={algorithmInfo}
-        results={comparison}
-        currentAlgorithm={algorithm}
-        onSelectAlgorithm={handleAlgorithmChange}
-      />
-    </div>
+          <aside className="sidebar">
+            <Statistics
+              comparisons={frame.comparisons}
+              swaps={frame.swaps}
+              writes={frame.writes}
+              currentStep={cursor}
+              totalSteps={lastIndex}
+            />
+            <AlgorithmInfo metadata={algorithmInfo[algorithm]} activeLine={frame.pseudocodeLine} />
+          </aside>
+        </main>
+
+        <Guide
+          guide={guide}
+          algorithms={algorithmInfo}
+          results={comparison}
+          currentAlgorithm={algorithm}
+          onSelectAlgorithm={handleAlgorithmChange}
+        />
+      </div>
+    </I18nContext.Provider>
   );
 }

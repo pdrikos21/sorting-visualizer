@@ -1,4 +1,4 @@
-import { createRecorder } from './recorder.js';
+import { createRecorder, msg } from './recorder.js';
 
 // Top-down Merge Sort with an auxiliary buffer (stable: ties take the LEFT element first).
 // During a merge the main array is only read; the merged result is collected in the
@@ -13,7 +13,7 @@ export function mergeSort(input) {
 
     const mid = Math.floor((lo + hi) / 2);
     rec.setRange(lo, hi);
-    rec.note('split', { message: `Split [${lo}..${hi}] into [${lo}..${mid}] and [${mid + 1}..${hi}]`, line: 3 });
+    rec.note('split', { message: msg('msg.split', { lo, hi, mid, next: mid + 1 }), line: 3 });
 
     sortRange(lo, mid);
     sortRange(mid + 1, hi);
@@ -22,7 +22,7 @@ export function mergeSort(input) {
 
   function merge(lo, mid, hi) {
     rec.setRange(lo, hi);
-    rec.note('merge', { message: `Merge sorted halves [${lo}..${mid}] and [${mid + 1}..${hi}]`, line: 5 });
+    rec.note('merge', { message: msg('msg.merge', { lo, hi, mid, next: mid + 1 }), line: 5 });
 
     const buffer = [];
     let i = lo;
@@ -31,7 +31,7 @@ export function mergeSort(input) {
     while (i <= mid && j <= hi) {
       const takeLeft = a[i] <= a[j]; // "<=" keeps equal keys in their original order
       rec.compare([i, j], {
-        message: `Compare ${a[i]} and ${a[j]}: take ${takeLeft ? a[i] : a[j]} into the buffer`,
+        message: msg('msg.mergeCompare', { a: a[i], b: a[j], taken: takeLeft ? a[i] : a[j] }),
         line: takeLeft ? 7 : 8,
       });
       buffer.push(takeLeft ? a[i++] : a[j++]);
@@ -42,7 +42,7 @@ export function mergeSort(input) {
     while (j <= hi) buffer.push(a[j++]);
 
     buffer.forEach((value, offset) => {
-      rec.write(lo + offset, value, { message: `Copy ${value} from the buffer back to index ${lo + offset}`, line: 10 });
+      rec.write(lo + offset, value, { message: msg('msg.mergeCopy', { value, index: lo + offset }), line: 10 });
     });
   }
 

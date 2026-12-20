@@ -136,3 +136,59 @@ describe('generateArray', () => {
     assert.deepEqual(generateArray(2, 10, 100, () => 0.9999), [100, 100]);
   });
 });
+
+describe('translations', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { DICTIONARY_KEYS, translate } = await import('../src/i18n/index.js');
+  const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+  const algorithmInfo = readJson('../src/data/algorithmInfo.json');
+  const guide = readJson('../src/data/guide.json');
+  const greek = /[\u0370-\u03FF]/; // Greek letters: also catches a broken file encoding
+
+  test('English and Greek have exactly the same keys', () => {
+    assert.deepEqual([...DICTIONARY_KEYS.el].sort(), [...DICTIONARY_KEYS.en].sort());
+  });
+
+  test('every message and operation of every algorithm is translated', () => {
+    const inputs = [[], [7], [5, 1, 4, 1, 9, 2, 6], [3, -2, 0, -7, 8, -2], [12, 1500, 7, 340]];
+    const keysOf = (message) => [message.key, ...Object.values(message.params ?? {}).filter((p) => p?.key).map((p) => p.key)];
+    for (const [id, sort] of Object.entries(ALGORITHMS)) {
+      for (const input of inputs) {
+        for (const frame of sort(input)) {
+          for (const key of [...keysOf(frame.message), `op.${frame.operation}`]) {
+            assert.ok(DICTIONARY_KEYS.en.includes(key), `${id}: missing en ${key}`);
+            assert.ok(DICTIONARY_KEYS.el.includes(key), `${id}: missing el ${key}`);
+          }
+        }
+      }
+    }
+  });
+
+  test('messages are filled in, including nested ones', () => {
+    const frames = ALGORITHMS.radix([25, 3, 108]);
+    const pass = frames.find((f) => f.message.key === 'msg.radixPass');
+    assert.equal(translate('en', pass.message.key, pass.message.params), 'New pass: sort by the ones digit');
+    assert.match(translate('el', pass.message.key, pass.message.params), /μονάδων/);
+  });
+
+  test('algorithm texts are written in both languages', () => {
+    for (const [id, info] of Object.entries(algorithmInfo)) {
+      for (const field of ['idea', 'description', 'whenToUse']) {
+        assert.ok(info[field].en, `${id}.${field} en`);
+        assert.match(info[field].el, greek, `${id}.${field} el`);
+      }
+      assert.equal(info.steps.el.length, info.steps.en.length, `${id}.steps`);
+    }
+  });
+
+  test('guide texts are written in both languages', () => {
+    const texts = [
+      ...Object.values(guide.categories).flatMap((c) => [c.label, c.description]),
+      ...guide.colors.flatMap((c) => [c.label, c.meaning]),
+      ...guide.concepts.flatMap((c) => [c.term, c.definition]),
+    ];
+    for (const text of texts) assert.match(text.el, greek, text.en);
+    assert.equal(guide.howToUse.el.length, guide.howToUse.en.length);
+    assert.equal(guide.experiments.el.length, guide.experiments.en.length);
+  });
+});

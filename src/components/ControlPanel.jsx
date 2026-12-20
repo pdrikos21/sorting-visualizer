@@ -1,3 +1,5 @@
+import { useI18n } from '../i18n/I18nContext.js';
+
 // Inputs and buttons. Holds no state: every change goes up through a callback.
 export default function ControlPanel({
   algorithms,
@@ -15,14 +17,15 @@ export default function ControlPanel({
   onSizeChange,
   onSpeedChange,
 }) {
+  const { t, l } = useI18n();
   const isRunning = status === 'running';
   const isCompleted = status === 'completed';
-  const startLabel = status === 'paused' ? 'Resume' : 'Start';
+  const startLabel = status === 'paused' ? t('controls.resume') : t('controls.start');
 
   return (
-    <section className="panel control-panel" aria-label="Controls">
+    <section className="panel control-panel" aria-label={t('controls.label')}>
       <div className="control">
-        <label htmlFor="algorithm">Algorithm</label>
+        <label htmlFor="algorithm">{t('controls.algorithm')}</label>
         <select
           id="algorithm"
           value={algorithm}
@@ -30,7 +33,7 @@ export default function ControlPanel({
         >
           {/* One option group per category, in the order of guide.json */}
           {Object.entries(categories).map(([categoryId, category]) => (
-            <optgroup key={categoryId} label={category.label}>
+            <optgroup key={categoryId} label={l(category.label)}>
               {Object.entries(algorithms)
                 .filter(([, info]) => info.category === categoryId)
                 .map(([id, info]) => (
@@ -45,7 +48,7 @@ export default function ControlPanel({
 
       <div className="control">
         <label htmlFor="size">
-          Array size <span className="mono">{size}</span>
+          {t('controls.size')} <span className="mono">{size}</span>
         </label>
         <input
           id="size"
@@ -59,7 +62,7 @@ export default function ControlPanel({
 
       <div className="control">
         <label htmlFor="speed">
-          Delay per step <span className="mono">{speed} ms</span>
+          {t('controls.delay')} <span className="mono">{speed} ms</span>
         </label>
         <input
           id="speed"
@@ -75,7 +78,7 @@ export default function ControlPanel({
       <div className="buttons">
         {isRunning ? (
           <button type="button" className="btn btn-primary" onClick={onPause}>
-            Pause
+            {t('controls.pause')}
           </button>
         ) : (
           <button type="button" className="btn btn-primary" onClick={onStart} disabled={isCompleted}>
@@ -83,13 +86,13 @@ export default function ControlPanel({
           </button>
         )}
         <button type="button" className="btn" onClick={onNext} disabled={isRunning || isCompleted}>
-          Next step
+          {t('controls.next')}
         </button>
         <button type="button" className="btn" onClick={onReset}>
-          Reset
+          {t('controls.reset')}
         </button>
         <button type="button" className="btn" onClick={onShuffle}>
-          Shuffle
+          {t('controls.shuffle')}
         </button>
       </div>
     </section>

@@ -1,49 +1,57 @@
+import { useI18n } from '../i18n/I18nContext.js';
+
 // Key idea, step-by-step explanation, complexity, stability, use cases and
 // pseudocode of the selected algorithm. The pseudocode line of the current frame is highlighted.
 export default function AlgorithmInfo({ metadata, activeLine }) {
-  const { name, idea, description, steps, whenToUse, complexity, stable, pseudocode } = metadata;
+  const { t, l } = useI18n();
+  const { name, complexity, stable, pseudocode } = metadata;
+  // Texts written in both languages in algorithmInfo.json.
+  const idea = l(metadata.idea);
+  const description = l(metadata.description);
+  const steps = l(metadata.steps);
+  const whenToUse = l(metadata.whenToUse);
 
   return (
-    <section className="panel info" aria-label="Algorithm information">
+    <section className="panel info" aria-label={t('info.label')}>
       <h2>{name}</h2>
       <p className="idea">{idea}</p>
       <p className="description">{description}</p>
 
-      <h3>How it works</h3>
+      <h3>{t('info.howItWorks')}</h3>
       <ol className="steps">
         {steps.map((step) => (
           <li key={step}>{step}</li>
         ))}
       </ol>
 
-      <h3>Complexity</h3>
+      <h3>{t('info.complexity')}</h3>
       <table className="complexity">
         <thead>
           <tr>
-            <th>Best</th>
-            <th>Average</th>
-            <th>Worst</th>
-            <th>Space</th>
+            <th>{t('info.best')}</th>
+            <th>{t('info.average')}</th>
+            <th>{t('info.worst')}</th>
+            <th>{t('info.space')}</th>
           </tr>
         </thead>
         <tbody>
           <tr className="mono">
-            <td>{complexity.best}</td>
-            <td>{complexity.average}</td>
-            <td>{complexity.worst}</td>
-            <td>{complexity.space}</td>
+            <td>{l(complexity.best)}</td>
+            <td>{l(complexity.average)}</td>
+            <td>{l(complexity.worst)}</td>
+            <td>{l(complexity.space)}</td>
           </tr>
         </tbody>
       </table>
 
       <p className="stability">
-        Stable: <strong className={stable ? 'yes' : 'no'}>{stable ? 'Yes' : 'No'}</strong>
+        {t('info.stable')}: <strong className={stable ? 'yes' : 'no'}>{stable ? t('info.yes') : t('info.no')}</strong>
       </p>
 
-      <h3>When to use it</h3>
+      <h3>{t('info.whenToUse')}</h3>
       <p className="description">{whenToUse}</p>
 
-      <h3>Pseudocode</h3>
+      <h3>{t('info.pseudocode')}</h3>
       <ol className="pseudocode mono">
         {pseudocode.map((line, index) => (
           <li key={index} className={index + 1 === activeLine ? 'active' : undefined}>

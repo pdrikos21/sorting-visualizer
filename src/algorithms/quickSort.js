@@ -1,4 +1,4 @@
-import { createRecorder } from './recorder.js';
+import { createRecorder, msg } from './recorder.js';
 
 // Quick Sort, in place, Lomuto partition (pivot = last element of the range).
 // Not stable. Pseudocode line numbers match src/data/algorithmInfo.json.
@@ -12,20 +12,20 @@ export function quickSort(input) {
 
     // A single element is trivially in its final position.
     if (lo === hi) {
-      rec.mark([lo], { message: `${a[lo]} is alone in its range: final position`, line: 2 });
+      rec.mark([lo], { message: msg('msg.quickAlone', { value: a[lo] }), line: 2 });
       return;
     }
 
     const pivot = a[hi];
-    rec.note('pivot', { active: [hi], message: `Partition [${lo}..${hi}] around pivot ${pivot}`, line: 3 });
+    rec.note('pivot', { active: [hi], message: msg('msg.quickPartition', { lo, hi, pivot }), line: 3 });
 
     // i = boundary: everything left of i is smaller than the pivot.
     let i = lo;
     for (let j = lo; j < hi; j++) {
-      rec.compare([j], { message: `Compare ${a[j]} with pivot ${pivot}`, line: 5, marked: [hi] });
+      rec.compare([j], { message: msg('msg.quickCompare', { value: a[j], pivot }), line: 5, marked: [hi] });
       if (a[j] < pivot) {
         rec.swap(i, j, {
-          message: `${a[j]} < ${pivot}: swap it into the "smaller" side at index ${i}`,
+          message: msg('msg.quickSwap', { value: a[j], pivot, index: i }),
           line: 6,
           marked: [hi],
         });
@@ -34,8 +34,8 @@ export function quickSort(input) {
     }
 
     // Put the pivot between the two sides: that is its final position.
-    rec.swap(i, hi, { message: `Move pivot ${pivot} to index ${i}`, line: 7 });
-    rec.mark([i], { message: `Pivot ${pivot} is in its final position`, line: 7 });
+    rec.swap(i, hi, { message: msg('msg.quickMovePivot', { pivot, index: i }), line: 7 });
+    rec.mark([i], { message: msg('msg.quickPivotFinal', { pivot }), line: 7 });
 
     sortRange(lo, i - 1);
     sortRange(i + 1, hi);

@@ -1,15 +1,20 @@
+import { useI18n } from '../i18n/I18nContext.js';
+
 // Learning guide: how to use the lab, colors, key concepts, a live comparison
 // of every algorithm on the current array, and experiments to try.
 // Uses native <details> elements, so it needs no state and works with the keyboard.
 export default function Guide({ guide, algorithms, results, currentAlgorithm, onSelectAlgorithm }) {
-  const { categories, howToUse, colors, concepts, experiments } = guide;
+  const { t, l } = useI18n();
+  const { categories, colors, concepts } = guide;
+  const howToUse = l(guide.howToUse);
+  const experiments = l(guide.experiments);
 
   return (
-    <section className="panel guide" aria-label="Guide">
-      <h2>Guide</h2>
+    <section className="panel guide" aria-label={t('guide.title')}>
+      <h2>{t('guide.title')}</h2>
 
       <details open>
-        <summary>How to use the lab</summary>
+        <summary>{t('guide.howToUse')}</summary>
         <ol className="guide-list">
           {howToUse.map((item) => (
             <li key={item}>{item}</li>
@@ -18,50 +23,47 @@ export default function Guide({ guide, algorithms, results, currentAlgorithm, on
       </details>
 
       <details>
-        <summary>What the colors mean</summary>
+        <summary>{t('guide.colors')}</summary>
         <ul className="color-list">
           {colors.map((color) => (
             <li key={color.state}>
               <span className={`swatch bar-${color.state}`} aria-hidden="true" />
-              <strong>{color.label}:</strong> {color.meaning}
+              <strong>{l(color.label)}:</strong> {l(color.meaning)}
             </li>
           ))}
         </ul>
       </details>
 
       <details>
-        <summary>Key concepts</summary>
+        <summary>{t('guide.concepts')}</summary>
         <dl className="concepts">
           {concepts.map((concept) => (
-            <div key={concept.term}>
-              <dt>{concept.term}</dt>
-              <dd>{concept.definition}</dd>
+            <div key={concept.term.en}>
+              <dt>{l(concept.term)}</dt>
+              <dd>{l(concept.definition)}</dd>
             </div>
           ))}
         </dl>
       </details>
 
       <details open>
-        <summary>All algorithms on this array</summary>
-        <p className="description">
-          Every algorithm sorted the current array behind the scenes. Click a name to watch it.
-          Press Shuffle or change the size and the numbers update.
-        </p>
+        <summary>{t('guide.compareAll')}</summary>
+        <p className="description">{t('guide.compareText')}</p>
         <div className="table-scroll">
           <table className="compare-table">
             <thead>
               <tr>
-                <th>Algorithm</th>
-                <th>Type</th>
-                <th>Best</th>
-                <th>Average</th>
-                <th>Worst</th>
-                <th>Space</th>
-                <th>Stable</th>
-                <th>Comparisons</th>
-                <th>Swaps</th>
-                <th>Writes</th>
-                <th>Steps</th>
+                <th>{t('guide.colAlgorithm')}</th>
+                <th>{t('guide.colType')}</th>
+                <th>{t('info.best')}</th>
+                <th>{t('info.average')}</th>
+                <th>{t('info.worst')}</th>
+                <th>{t('info.space')}</th>
+                <th>{t('info.stable')}</th>
+                <th>{t('stats.comparisons')}</th>
+                <th>{t('stats.swaps')}</th>
+                <th>{t('stats.writes')}</th>
+                <th>{t('guide.colSteps')}</th>
               </tr>
             </thead>
             <tbody>
@@ -82,12 +84,12 @@ export default function Guide({ guide, algorithms, results, currentAlgorithm, on
                         {info.name}
                       </button>
                     </td>
-                    <td>{categories[info.category].label.split(' - ')[0]}</td>
-                    <td className="mono">{info.complexity.best}</td>
-                    <td className="mono">{info.complexity.average}</td>
-                    <td className="mono">{info.complexity.worst}</td>
-                    <td className="mono">{info.complexity.space}</td>
-                    <td>{info.stable ? 'Yes' : 'No'}</td>
+                    <td>{l(categories[info.category].label).split(' - ')[0]}</td>
+                    <td className="mono">{l(info.complexity.best)}</td>
+                    <td className="mono">{l(info.complexity.average)}</td>
+                    <td className="mono">{l(info.complexity.worst)}</td>
+                    <td className="mono">{l(info.complexity.space)}</td>
+                    <td>{info.stable ? t('info.yes') : t('info.no')}</td>
                     <td className="mono num">{row.comparisons}</td>
                     <td className="mono num">{row.swaps}</td>
                     <td className="mono num">{row.writes}</td>
@@ -101,14 +103,14 @@ export default function Guide({ guide, algorithms, results, currentAlgorithm, on
         <ul className="category-notes">
           {Object.entries(categories).map(([id, category]) => (
             <li key={id}>
-              <strong>{category.label}:</strong> {category.description}
+              <strong>{l(category.label)}:</strong> {l(category.description)}
             </li>
           ))}
         </ul>
       </details>
 
       <details>
-        <summary>Experiments to try</summary>
+        <summary>{t('guide.experiments')}</summary>
         <ol className="guide-list">
           {experiments.map((item) => (
             <li key={item}>{item}</li>

@@ -3,6 +3,10 @@
 // and stores an immutable snapshot (frame) after every visual event.
 // Pure JavaScript: no React, no DOM, no timers.
 
+// Frame messages are { key, params } objects; the UI translates them (see src/i18n).
+// A param can itself be a message, e.g. the name of a digit place in Radix Sort.
+export const msg = (key, params = {}) => ({ key, params });
+
 export function createRecorder(input) {
   // Work on a copy so the caller's array is never mutated.
   const values = [...input];
@@ -17,7 +21,7 @@ export function createRecorder(input) {
 
   // Push one snapshot. Every array inside the frame is a fresh copy,
   // so later steps can never change a frame that was already recorded.
-  function snapshot(operation, { active = [], marked = [], message = '', line = 0 } = {}) {
+  function snapshot(operation, { active = [], marked = [], message = msg('msg.none'), line = 0 } = {}) {
     frames.push({
       values: [...values],
       operation,
@@ -38,7 +42,7 @@ export function createRecorder(input) {
     values,
 
     // First frame: the untouched input.
-    initial(message = 'Initial array') {
+    initial(message = msg('msg.initial')) {
       snapshot('initial', { message });
     },
 
@@ -92,7 +96,7 @@ export function createRecorder(input) {
     },
 
     // Last frame: every position is final.
-    complete(message = 'Array sorted', line = 0) {
+    complete(message = msg('msg.sorted'), line = 0) {
       range = null;
       values.forEach((_, index) => finalized.add(index));
       snapshot('complete', { message, line });

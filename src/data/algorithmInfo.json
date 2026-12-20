@@ -2,17 +2,40 @@
   "bubble": {
     "name": "Bubble Sort",
     "category": "simple",
-    "idea": "Repeatedly swap neighbours that are in the wrong order, so big values bubble to the end.",
-    "description": "Compares neighbouring elements and swaps them when they are out of order. After every pass the largest unsorted value reaches the end. If a pass makes no swap, the array is already sorted and the algorithm stops early.",
-    "steps": [
-      "Walk from left to right, comparing each pair of neighbours.",
-      "If the left value is bigger, swap the two.",
-      "At the end of the pass the largest value is at the end: it is final (green).",
-      "Repeat on the remaining, shorter part.",
-      "If a whole pass makes no swap, stop: the array is sorted."
-    ],
-    "whenToUse": "Teaching and tiny arrays. The early exit makes it O(n) on already sorted data, but it is slow in general.",
-    "complexity": { "best": "O(n)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)" },
+    "idea": {
+      "en": "Repeatedly swap neighbours that are in the wrong order, so big values bubble to the end.",
+      "el": "Αντιμεταθέτουμε συνεχώς γειτονικά στοιχεία που είναι σε λάθος σειρά, ώστε οι μεγάλες τιμές να «ανεβαίνουν» στο τέλος σαν φυσαλίδες."
+    },
+    "description": {
+      "en": "Compares neighbouring elements and swaps them when they are out of order. After every pass the largest unsorted value reaches the end. If a pass makes no swap, the array is already sorted and the algorithm stops early.",
+      "el": "Συγκρίνει γειτονικά στοιχεία και τα αντιμεταθέτει όταν είναι σε λάθος σειρά. Μετά από κάθε πέρασμα η μεγαλύτερη αταξινόμητη τιμή φτάνει στο τέλος. Αν ένα πέρασμα δεν κάνει καμία αντιμετάθεση, ο πίνακας είναι ήδη ταξινομημένος και ο αλγόριθμος σταματά νωρίτερα."
+    },
+    "steps": {
+      "en": [
+        "Walk from left to right, comparing each pair of neighbours.",
+        "If the left value is bigger, swap the two.",
+        "At the end of the pass the largest value is at the end: it is final (green).",
+        "Repeat on the remaining, shorter part.",
+        "If a whole pass makes no swap, stop: the array is sorted."
+      ],
+      "el": [
+        "Περνάμε από αριστερά προς τα δεξιά και συγκρίνουμε κάθε ζευγάρι γειτόνων.",
+        "Αν η αριστερή τιμή είναι μεγαλύτερη, τις αντιμεταθέτουμε.",
+        "Στο τέλος του περάσματος η μεγαλύτερη τιμή είναι στο τέλος: είναι οριστική (πράσινη).",
+        "Επαναλαμβάνουμε στο υπόλοιπο, μικρότερο κομμάτι.",
+        "Αν ένα ολόκληρο πέρασμα δεν κάνει καμία αντιμετάθεση, σταματάμε: ο πίνακας είναι ταξινομημένος."
+      ]
+    },
+    "whenToUse": {
+      "en": "Teaching and tiny arrays. The early exit makes it O(n) on already sorted data, but it is slow in general.",
+      "el": "Για διδασκαλία και πολύ μικρούς πίνακες. Ο πρόωρος τερματισμός τον κάνει O(n) σε ήδη ταξινομημένα δεδομένα, αλλά γενικά είναι αργός."
+    },
+    "complexity": {
+      "best": "O(n)",
+      "average": "O(n²)",
+      "worst": "O(n²)",
+      "space": "O(1)"
+    },
     "stable": true,
     "pseudocode": [
       "for pass = 0 to n - 2",
@@ -27,17 +50,40 @@
   "cocktail": {
     "name": "Cocktail Shaker Sort",
     "category": "simple",
-    "idea": "Bubble Sort in both directions: big values move right, then small values move left.",
-    "description": "A Bubble Sort variant that alternates a forward sweep (largest value to the right end) with a backward sweep (smallest value to the left end). Small values near the end no longer need many passes to reach the front.",
-    "steps": [
-      "Forward sweep: compare neighbours left to right and swap when needed.",
-      "The largest value of the range is now final at the right end.",
-      "Backward sweep: compare neighbours right to left and swap when needed.",
-      "The smallest value of the range is now final at the left end.",
-      "Shrink the range from both sides and repeat; stop early if a sweep makes no swap."
-    ],
-    "whenToUse": "Same uses as Bubble Sort; it does better when a few small values sit near the end (the \"turtles\" problem).",
-    "complexity": { "best": "O(n)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)" },
+    "idea": {
+      "en": "Bubble Sort in both directions: big values move right, then small values move left.",
+      "el": "Bubble Sort και προς τις δύο κατευθύνσεις: οι μεγάλες τιμές πάνε δεξιά, μετά οι μικρές πάνε αριστερά."
+    },
+    "description": {
+      "en": "A Bubble Sort variant that alternates a forward sweep (largest value to the right end) with a backward sweep (smallest value to the left end). Small values near the end no longer need many passes to reach the front.",
+      "el": "Παραλλαγή του Bubble Sort που εναλλάσσει ένα σάρωμα προς τα δεξιά (η μεγαλύτερη τιμή πάει στο δεξί άκρο) με ένα σάρωμα προς τα αριστερά (η μικρότερη τιμή πάει στο αριστερό άκρο). Έτσι οι μικρές τιμές κοντά στο τέλος δεν χρειάζονται πολλά περάσματα για να φτάσουν μπροστά."
+    },
+    "steps": {
+      "en": [
+        "Forward sweep: compare neighbours left to right and swap when needed.",
+        "The largest value of the range is now final at the right end.",
+        "Backward sweep: compare neighbours right to left and swap when needed.",
+        "The smallest value of the range is now final at the left end.",
+        "Shrink the range from both sides and repeat; stop early if a sweep makes no swap."
+      ],
+      "el": [
+        "Σάρωμα προς τα δεξιά: συγκρίνουμε γείτονες από αριστερά προς τα δεξιά και αντιμεταθέτουμε όπου χρειάζεται.",
+        "Η μεγαλύτερη τιμή του τμήματος είναι πλέον οριστική στο δεξί άκρο.",
+        "Σάρωμα προς τα αριστερά: συγκρίνουμε γείτονες από δεξιά προς τα αριστερά και αντιμεταθέτουμε όπου χρειάζεται.",
+        "Η μικρότερη τιμή του τμήματος είναι πλέον οριστική στο αριστερό άκρο.",
+        "Μικραίνουμε το τμήμα και από τις δύο πλευρές και επαναλαμβάνουμε· σταματάμε νωρίς αν ένα σάρωμα δεν κάνει αντιμετάθεση."
+      ]
+    },
+    "whenToUse": {
+      "en": "Same uses as Bubble Sort; it does better when a few small values sit near the end (the \"turtles\" problem).",
+      "el": "Ίδιες χρήσεις με το Bubble Sort· τα πάει καλύτερα όταν λίγες μικρές τιμές βρίσκονται κοντά στο τέλος (το πρόβλημα των «χελωνών»)."
+    },
+    "complexity": {
+      "best": "O(n)",
+      "average": "O(n²)",
+      "worst": "O(n²)",
+      "space": "O(1)"
+    },
     "stable": true,
     "pseudocode": [
       "start = 0; end = n - 1",
@@ -55,17 +101,40 @@
   "selection": {
     "name": "Selection Sort",
     "category": "simple",
-    "idea": "Find the smallest remaining value and put it in the next position.",
-    "description": "Scans the unsorted part to find the smallest value and swaps it into the next position of the sorted part. It always performs the full scan, so even a sorted array costs O(n²) comparisons, but it makes at most n - 1 swaps.",
-    "steps": [
-      "Assume the first unsorted value is the minimum (purple).",
-      "Scan the rest of the unsorted part; whenever a smaller value appears, it becomes the new minimum.",
-      "Swap the minimum into the first unsorted position.",
-      "That position is now final (green).",
-      "Repeat until one value is left."
-    ],
-    "whenToUse": "When writes are expensive: it makes very few swaps. It never benefits from partly sorted input.",
-    "complexity": { "best": "O(n²)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)" },
+    "idea": {
+      "en": "Find the smallest remaining value and put it in the next position.",
+      "el": "Βρίσκουμε τη μικρότερη τιμή που απομένει και τη βάζουμε στην επόμενη θέση."
+    },
+    "description": {
+      "en": "Scans the unsorted part to find the smallest value and swaps it into the next position of the sorted part. It always performs the full scan, so even a sorted array costs O(n²) comparisons, but it makes at most n - 1 swaps.",
+      "el": "Σαρώνει το αταξινόμητο κομμάτι για να βρει τη μικρότερη τιμή και την αντιμεταθέτει στην επόμενη θέση του ταξινομημένου κομματιού. Κάνει πάντα ολόκληρη τη σάρωση, οπότε ακόμη και ένας ταξινομημένος πίνακας κοστίζει O(n²) συγκρίσεις, αλλά κάνει το πολύ n - 1 αντιμεταθέσεις."
+    },
+    "steps": {
+      "en": [
+        "Assume the first unsorted value is the minimum (purple).",
+        "Scan the rest of the unsorted part; whenever a smaller value appears, it becomes the new minimum.",
+        "Swap the minimum into the first unsorted position.",
+        "That position is now final (green).",
+        "Repeat until one value is left."
+      ],
+      "el": [
+        "Θεωρούμε ότι η πρώτη αταξινόμητη τιμή είναι το ελάχιστο (μωβ).",
+        "Σαρώνουμε το υπόλοιπο αταξινόμητο κομμάτι· όποτε βρούμε μικρότερη τιμή, γίνεται το νέο ελάχιστο.",
+        "Αντιμεταθέτουμε το ελάχιστο στην πρώτη αταξινόμητη θέση.",
+        "Η θέση αυτή είναι πλέον οριστική (πράσινη).",
+        "Επαναλαμβάνουμε μέχρι να μείνει μία τιμή."
+      ]
+    },
+    "whenToUse": {
+      "en": "When writes are expensive: it makes very few swaps. It never benefits from partly sorted input.",
+      "el": "Όταν οι εγγραφές κοστίζουν ακριβά: κάνει πολύ λίγες αντιμεταθέσεις. Δεν κερδίζει τίποτα από μερικώς ταξινομημένα δεδομένα."
+    },
+    "complexity": {
+      "best": "O(n²)",
+      "average": "O(n²)",
+      "worst": "O(n²)",
+      "space": "O(1)"
+    },
     "stable": false,
     "pseudocode": [
       "for i = 0 to n - 2",
@@ -80,17 +149,40 @@
   "insertion": {
     "name": "Insertion Sort",
     "category": "simple",
-    "idea": "Take the next value and slide it left into its place inside the sorted prefix.",
-    "description": "Keeps a sorted prefix and inserts the next key into it by shifting larger values one position to the right. The prefix is sorted internally, but its positions are not final until the end. Very fast on nearly sorted data.",
-    "steps": [
-      "Take the next value as the key (purple).",
-      "Compare it with the values to its left.",
-      "While a left value is bigger, shift it one position to the right.",
-      "Drop the key into the gap that is left.",
-      "Repeat for every value. Nothing is final until the very end."
-    ],
-    "whenToUse": "Small or nearly sorted arrays. Real libraries use it for small pieces inside faster algorithms.",
-    "complexity": { "best": "O(n)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)" },
+    "idea": {
+      "en": "Take the next value and slide it left into its place inside the sorted prefix.",
+      "el": "Παίρνουμε την επόμενη τιμή και τη γλιστράμε αριστερά, στη σωστή θέση μέσα στο ταξινομημένο πρόθεμα."
+    },
+    "description": {
+      "en": "Keeps a sorted prefix and inserts the next key into it by shifting larger values one position to the right. The prefix is sorted internally, but its positions are not final until the end. Very fast on nearly sorted data.",
+      "el": "Κρατά ένα ταξινομημένο πρόθεμα και εισάγει σε αυτό το επόμενο κλειδί, μετακινώντας τις μεγαλύτερες τιμές μία θέση δεξιά. Το πρόθεμα είναι ταξινομημένο εσωτερικά, αλλά οι θέσεις του δεν είναι οριστικές μέχρι το τέλος. Πολύ γρήγορος σε σχεδόν ταξινομημένα δεδομένα."
+    },
+    "steps": {
+      "en": [
+        "Take the next value as the key (purple).",
+        "Compare it with the values to its left.",
+        "While a left value is bigger, shift it one position to the right.",
+        "Drop the key into the gap that is left.",
+        "Repeat for every value. Nothing is final until the very end."
+      ],
+      "el": [
+        "Παίρνουμε την επόμενη τιμή ως κλειδί (μωβ).",
+        "Τη συγκρίνουμε με τις τιμές στα αριστερά της.",
+        "Όσο μια τιμή στα αριστερά είναι μεγαλύτερη, τη μετακινούμε μία θέση δεξιά.",
+        "Βάζουμε το κλειδί στο κενό που έμεινε.",
+        "Επαναλαμβάνουμε για κάθε τιμή. Τίποτα δεν είναι οριστικό μέχρι το τέλος."
+      ]
+    },
+    "whenToUse": {
+      "en": "Small or nearly sorted arrays. Real libraries use it for small pieces inside faster algorithms.",
+      "el": "Μικροί ή σχεδόν ταξινομημένοι πίνακες. Οι πραγματικές βιβλιοθήκες τον χρησιμοποιούν για μικρά κομμάτια μέσα σε ταχύτερους αλγορίθμους."
+    },
+    "complexity": {
+      "best": "O(n)",
+      "average": "O(n²)",
+      "worst": "O(n²)",
+      "space": "O(1)"
+    },
     "stable": true,
     "pseudocode": [
       "for i = 1 to n - 1",
@@ -104,16 +196,41 @@
   "shell": {
     "name": "Shell Sort",
     "category": "efficient",
-    "idea": "Insertion Sort on elements far apart first, then closer and closer.",
-    "description": "Runs insertion sort on elements that are \"gap\" positions apart, then halves the gap. Large gaps move values a long way with few steps, so the final pass (gap 1, plain insertion sort) has almost nothing left to do. This lab uses Shell's original gaps n/2, n/4, ..., 1.",
-    "steps": [
-      "Start with gap = n / 2.",
-      "For every value, do an insertion sort among the values that are gap positions apart.",
-      "Halve the gap and repeat.",
-      "The last pass uses gap 1: an ordinary insertion sort on an almost sorted array."
-    ],
-    "whenToUse": "Simple to write, no extra memory, much faster than the O(n²) sorts on medium arrays. Its exact speed depends on the gap sequence.",
-    "complexity": { "best": "O(n log n)", "average": "gap-dependent", "worst": "O(n²)", "space": "O(1)" },
+    "idea": {
+      "en": "Insertion Sort on elements far apart first, then closer and closer.",
+      "el": "Insertion Sort πρώτα σε στοιχεία που απέχουν πολύ, και μετά όλο και πιο κοντά."
+    },
+    "description": {
+      "en": "Runs insertion sort on elements that are \"gap\" positions apart, then halves the gap. Large gaps move values a long way with few steps, so the final pass (gap 1, plain insertion sort) has almost nothing left to do. This lab uses Shell's original gaps n/2, n/4, ..., 1.",
+      "el": "Εκτελεί insertion sort σε στοιχεία που απέχουν «gap» θέσεις και μετά υποδιπλασιάζει το κενό. Τα μεγάλα κενά μετακινούν τις τιμές μακριά με λίγα βήματα, οπότε στο τελευταίο πέρασμα (κενό 1, απλό insertion sort) δεν μένει σχεδόν τίποτα να γίνει. Το lab χρησιμοποιεί τα αρχικά κενά του Shell: n/2, n/4, ..., 1."
+    },
+    "steps": {
+      "en": [
+        "Start with gap = n / 2.",
+        "For every value, do an insertion sort among the values that are gap positions apart.",
+        "Halve the gap and repeat.",
+        "The last pass uses gap 1: an ordinary insertion sort on an almost sorted array."
+      ],
+      "el": [
+        "Ξεκινάμε με κενό = n / 2.",
+        "Για κάθε τιμή κάνουμε insertion sort ανάμεσα στις τιμές που απέχουν τόσες θέσεις.",
+        "Υποδιπλασιάζουμε το κενό και επαναλαμβάνουμε.",
+        "Το τελευταίο πέρασμα έχει κενό 1: ένα κανονικό insertion sort σε σχεδόν ταξινομημένο πίνακα."
+      ]
+    },
+    "whenToUse": {
+      "en": "Simple to write, no extra memory, much faster than the O(n²) sorts on medium arrays. Its exact speed depends on the gap sequence.",
+      "el": "Απλός στην υλοποίηση, χωρίς επιπλέον μνήμη, πολύ ταχύτερος από τους O(n²) αλγορίθμους σε μεσαίους πίνακες. Η ακριβής ταχύτητά του εξαρτάται από την ακολουθία κενών."
+    },
+    "complexity": {
+      "best": "O(n log n)",
+      "average": {
+        "en": "gap-dependent",
+        "el": "εξαρτάται από τα κενά"
+      },
+      "worst": "O(n²)",
+      "space": "O(1)"
+    },
     "stable": false,
     "pseudocode": [
       "gap = floor(n / 2)",
@@ -130,17 +247,40 @@
   "merge": {
     "name": "Merge Sort",
     "category": "efficient",
-    "idea": "Split in half, sort each half, then merge the two sorted halves.",
-    "description": "A divide and conquer algorithm. It splits the array until pieces have one element, then merges sorted pieces back together. Merging reads the two halves, collects the smaller front value each time into a buffer, and copies the buffer back. Ties take the left value first, so it is stable.",
-    "steps": [
-      "Split the range into a left and a right half (the dimmed bars are outside the current range).",
-      "Sort each half the same way, until a piece has one element.",
-      "Merge: compare the front values of the two halves and take the smaller into a buffer.",
-      "When one half runs out, take the rest of the other half.",
-      "Copy the buffer back into the range: it is now sorted."
-    ],
-    "whenToUse": "When you need guaranteed O(n log n) and stability, e.g. sorting records by several keys. Costs O(n) extra memory.",
-    "complexity": { "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(n)" },
+    "idea": {
+      "en": "Split in half, sort each half, then merge the two sorted halves.",
+      "el": "Χωρίζουμε στη μέση, ταξινομούμε κάθε μισό και μετά συγχωνεύουμε τα δύο ταξινομημένα μισά."
+    },
+    "description": {
+      "en": "A divide and conquer algorithm. It splits the array until pieces have one element, then merges sorted pieces back together. Merging reads the two halves, collects the smaller front value each time into a buffer, and copies the buffer back. Ties take the left value first, so it is stable.",
+      "el": "Αλγόριθμος «διαίρει και βασίλευε». Χωρίζει τον πίνακα μέχρι τα κομμάτια να έχουν ένα στοιχείο και μετά συγχωνεύει τα ταξινομημένα κομμάτια. Στη συγχώνευση διαβάζει τα δύο μισά, βάζει κάθε φορά τη μικρότερη μπροστινή τιμή σε ένα buffer και μετά αντιγράφει το buffer πίσω. Στις ισοβαθμίες παίρνει πρώτα την αριστερή τιμή, άρα είναι ευσταθής."
+    },
+    "steps": {
+      "en": [
+        "Split the range into a left and a right half (the dimmed bars are outside the current range).",
+        "Sort each half the same way, until a piece has one element.",
+        "Merge: compare the front values of the two halves and take the smaller into a buffer.",
+        "When one half runs out, take the rest of the other half.",
+        "Copy the buffer back into the range: it is now sorted."
+      ],
+      "el": [
+        "Χωρίζουμε το τμήμα σε αριστερό και δεξί μισό (οι σκοτεινές μπάρες είναι έξω από το τρέχον τμήμα).",
+        "Ταξινομούμε κάθε μισό με τον ίδιο τρόπο, μέχρι ένα κομμάτι να έχει ένα στοιχείο.",
+        "Συγχώνευση: συγκρίνουμε τις μπροστινές τιμές των δύο μισών και βάζουμε τη μικρότερη στο buffer.",
+        "Όταν τελειώσει το ένα μισό, παίρνουμε τις υπόλοιπες τιμές του άλλου.",
+        "Αντιγράφουμε το buffer πίσω στο τμήμα: τώρα είναι ταξινομημένο."
+      ]
+    },
+    "whenToUse": {
+      "en": "When you need guaranteed O(n log n) and stability, e.g. sorting records by several keys. Costs O(n) extra memory.",
+      "el": "Όταν χρειαζόμαστε εγγυημένο O(n log n) και ευστάθεια, π.χ. ταξινόμηση εγγραφών με πολλά κλειδιά. Κοστίζει O(n) επιπλέον μνήμη."
+    },
+    "complexity": {
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n log n)",
+      "space": "O(n)"
+    },
     "stable": true,
     "pseudocode": [
       "mergeSort(lo, hi):",
@@ -158,17 +298,40 @@
   "quick": {
     "name": "Quick Sort",
     "category": "efficient",
-    "idea": "Pick a pivot, put smaller values left of it and larger right, then sort each side.",
-    "description": "Chooses a pivot (here: the last element of the range, Lomuto partition) and rearranges the range so smaller values come before it and the rest after it. The pivot then sits in its final position and both sides are sorted the same way. Very fast in practice, but a bad pivot (e.g. on already sorted input) gives O(n²). Recursion uses O(log n) stack on average, O(n) in the worst case.",
-    "steps": [
-      "Choose the last value of the range as the pivot (purple).",
-      "Walk through the range; every value smaller than the pivot is swapped to the left side.",
-      "Swap the pivot right after the smaller values: it is now final (green).",
-      "Repeat on the left side and on the right side (dimmed bars are outside the current range).",
-      "A range of one element is already final."
-    ],
-    "whenToUse": "General-purpose in-memory sorting; the basis of many library sorts. Avoid a fixed last-element pivot on sorted input.",
-    "complexity": { "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n²)", "space": "O(log n)" },
+    "idea": {
+      "en": "Pick a pivot, put smaller values left of it and larger right, then sort each side.",
+      "el": "Διαλέγουμε ένα pivot, βάζουμε τις μικρότερες τιμές αριστερά του και τις μεγαλύτερες δεξιά, και μετά ταξινομούμε κάθε πλευρά."
+    },
+    "description": {
+      "en": "Chooses a pivot (here: the last element of the range, Lomuto partition) and rearranges the range so smaller values come before it and the rest after it. The pivot then sits in its final position and both sides are sorted the same way. Very fast in practice, but a bad pivot (e.g. on already sorted input) gives O(n²). Recursion uses O(log n) stack on average, O(n) in the worst case.",
+      "el": "Διαλέγει ένα pivot (εδώ: το τελευταίο στοιχείο του τμήματος, διαμέριση Lomuto) και αναδιατάσσει το τμήμα ώστε οι μικρότερες τιμές να έρθουν πριν από αυτό και οι υπόλοιπες μετά. Τότε το pivot βρίσκεται στην οριστική του θέση και οι δύο πλευρές ταξινομούνται με τον ίδιο τρόπο. Πολύ γρήγορος στην πράξη, αλλά ένα κακό pivot (π.χ. σε ήδη ταξινομημένα δεδομένα) δίνει O(n²). Η αναδρομή χρειάζεται O(log n) στοίβα κατά μέσο όρο και O(n) στη χειρότερη περίπτωση."
+    },
+    "steps": {
+      "en": [
+        "Choose the last value of the range as the pivot (purple).",
+        "Walk through the range; every value smaller than the pivot is swapped to the left side.",
+        "Swap the pivot right after the smaller values: it is now final (green).",
+        "Repeat on the left side and on the right side (dimmed bars are outside the current range).",
+        "A range of one element is already final."
+      ],
+      "el": [
+        "Διαλέγουμε την τελευταία τιμή του τμήματος ως pivot (μωβ).",
+        "Περνάμε το τμήμα· κάθε τιμή μικρότερη από το pivot μετακινείται στην αριστερή πλευρά.",
+        "Βάζουμε το pivot αμέσως μετά τις μικρότερες τιμές: τώρα είναι οριστικό (πράσινο).",
+        "Επαναλαμβάνουμε στην αριστερή και στη δεξιά πλευρά (οι σκοτεινές μπάρες είναι έξω από το τρέχον τμήμα).",
+        "Ένα τμήμα με ένα στοιχείο είναι ήδη οριστικό."
+      ]
+    },
+    "whenToUse": {
+      "en": "General-purpose in-memory sorting; the basis of many library sorts. Avoid a fixed last-element pivot on sorted input.",
+      "el": "Ταξινόμηση γενικής χρήσης στη μνήμη· η βάση πολλών βιβλιοθηκών. Αποφεύγουμε σταθερό pivot στο τελευταίο στοιχείο όταν τα δεδομένα είναι ήδη ταξινομημένα."
+    },
+    "complexity": {
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n²)",
+      "space": "O(log n)"
+    },
     "stable": false,
     "pseudocode": [
       "quickSort(lo, hi):",
@@ -184,17 +347,40 @@
   "heap": {
     "name": "Heap Sort",
     "category": "efficient",
-    "idea": "Arrange the array as a max heap, then repeatedly move the maximum to the end.",
-    "description": "Treats the array as a binary tree (children of index i are 2i + 1 and 2i + 2). First it builds a max heap, where every parent is at least as large as its children, so the maximum is at index 0. Then it swaps the maximum to the end, shrinks the heap and repairs it with sift-down.",
-    "steps": [
-      "Build a max heap: sift every parent down, from the last parent up to the root.",
-      "Sift-down: compare a parent with its larger child and swap if the child is bigger.",
-      "The root (index 0) now holds the maximum: swap it with the last heap position.",
-      "That position is final (green); the heap shrinks by one.",
-      "Sift the new root down and repeat until the heap is empty."
-    ],
-    "whenToUse": "Guaranteed O(n log n) with O(1) extra memory. Usually slower than Quick Sort in practice and not stable.",
-    "complexity": { "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(1)" },
+    "idea": {
+      "en": "Arrange the array as a max heap, then repeatedly move the maximum to the end.",
+      "el": "Οργανώνουμε τον πίνακα σε max heap και μετά μετακινούμε επανειλημμένα το μέγιστο στο τέλος."
+    },
+    "description": {
+      "en": "Treats the array as a binary tree (children of index i are 2i + 1 and 2i + 2). First it builds a max heap, where every parent is at least as large as its children, so the maximum is at index 0. Then it swaps the maximum to the end, shrinks the heap and repairs it with sift-down.",
+      "el": "Βλέπει τον πίνακα ως δυαδικό δέντρο (τα παιδιά της θέσης i είναι οι 2i + 1 και 2i + 2). Πρώτα χτίζει ένα max heap, όπου κάθε γονέας είναι τουλάχιστον όσο μεγάλος είναι τα παιδιά του, οπότε το μέγιστο βρίσκεται στη θέση 0. Μετά αντιμεταθέτει το μέγιστο στο τέλος, μικραίνει το heap και το επιδιορθώνει με sift-down."
+    },
+    "steps": {
+      "en": [
+        "Build a max heap: sift every parent down, from the last parent up to the root.",
+        "Sift-down: compare a parent with its larger child and swap if the child is bigger.",
+        "The root (index 0) now holds the maximum: swap it with the last heap position.",
+        "That position is final (green); the heap shrinks by one.",
+        "Sift the new root down and repeat until the heap is empty."
+      ],
+      "el": [
+        "Χτίζουμε max heap: κάνουμε sift-down σε κάθε γονέα, από τον τελευταίο γονέα μέχρι τη ρίζα.",
+        "Sift-down: συγκρίνουμε έναν γονέα με το μεγαλύτερο παιδί του και τα αντιμεταθέτουμε αν το παιδί είναι μεγαλύτερο.",
+        "Η ρίζα (θέση 0) κρατά τώρα το μέγιστο: την αντιμεταθέτουμε με την τελευταία θέση του heap.",
+        "Η θέση αυτή είναι οριστική (πράσινη)· το heap μικραίνει κατά ένα.",
+        "Κάνουμε sift-down στη νέα ρίζα και επαναλαμβάνουμε μέχρι να αδειάσει το heap."
+      ]
+    },
+    "whenToUse": {
+      "en": "Guaranteed O(n log n) with O(1) extra memory. Usually slower than Quick Sort in practice and not stable.",
+      "el": "Εγγυημένο O(n log n) με O(1) επιπλέον μνήμη. Συνήθως πιο αργός από τον Quick Sort στην πράξη και όχι ευσταθής."
+    },
+    "complexity": {
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n log n)",
+      "space": "O(1)"
+    },
     "stable": false,
     "pseudocode": [
       "for i = floor(n / 2) - 1 down to 0: siftDown(i, n)",
@@ -211,17 +397,40 @@
   "counting": {
     "name": "Counting Sort",
     "category": "nonComparison",
-    "idea": "Count how many times each value appears, then write the values out in order.",
-    "description": "Does not compare keys with each other. It counts every value, turns the counts into positions with prefix sums, and places each value directly where it belongs. Fast when the range of values (k) is small compared to n. The min/max scan that sizes the counters is not counted as a sorting comparison.",
-    "steps": [
-      "Find the smallest and largest value: one counter per possible value.",
-      "Go through the array and count each value.",
-      "Prefix sums: each counter now says where its value ends in the output.",
-      "Go through the array from right to left and place each value at its position (this keeps it stable).",
-      "Copy the output back into the array."
-    ],
-    "whenToUse": "Integers (or keys) in a small range, e.g. ages, grades, the 10-100 values of this lab. Wasteful when the range is huge.",
-    "complexity": { "best": "O(n + k)", "average": "O(n + k)", "worst": "O(n + k)", "space": "O(n + k)" },
+    "idea": {
+      "en": "Count how many times each value appears, then write the values out in order.",
+      "el": "Μετράμε πόσες φορές εμφανίζεται κάθε τιμή και μετά γράφουμε τις τιμές με τη σειρά."
+    },
+    "description": {
+      "en": "Does not compare keys with each other. It counts every value, turns the counts into positions with prefix sums, and places each value directly where it belongs. Fast when the range of values (k) is small compared to n. The min/max scan that sizes the counters is not counted as a sorting comparison.",
+      "el": "Δεν συγκρίνει κλειδιά μεταξύ τους. Μετρά κάθε τιμή, μετατρέπει τις μετρήσεις σε θέσεις με αθροίσματα προθέματος και βάζει κάθε τιμή απευθείας εκεί που ανήκει. Γρήγορος όταν το εύρος των τιμών (k) είναι μικρό σε σχέση με το n. Η σάρωση min/max που ορίζει το πλήθος των μετρητών δεν μετράει ως σύγκριση ταξινόμησης."
+    },
+    "steps": {
+      "en": [
+        "Find the smallest and largest value: one counter per possible value.",
+        "Go through the array and count each value.",
+        "Prefix sums: each counter now says where its value ends in the output.",
+        "Go through the array from right to left and place each value at its position (this keeps it stable).",
+        "Copy the output back into the array."
+      ],
+      "el": [
+        "Βρίσκουμε τη μικρότερη και τη μεγαλύτερη τιμή: ένας μετρητής για κάθε δυνατή τιμή.",
+        "Περνάμε τον πίνακα και μετράμε κάθε τιμή.",
+        "Αθροίσματα προθέματος: κάθε μετρητής λέει πού τελειώνει η τιμή του στην έξοδο.",
+        "Περνάμε τον πίνακα από δεξιά προς τα αριστερά και βάζουμε κάθε τιμή στη θέση της (έτσι μένει ευσταθής).",
+        "Αντιγράφουμε την έξοδο πίσω στον πίνακα."
+      ]
+    },
+    "whenToUse": {
+      "en": "Integers (or keys) in a small range, e.g. ages, grades, the 10-100 values of this lab. Wasteful when the range is huge.",
+      "el": "Ακέραιοι (ή κλειδιά) σε μικρό εύρος, π.χ. ηλικίες, βαθμοί, οι τιμές 10-100 του lab. Σπάταλος όταν το εύρος είναι τεράστιο."
+    },
+    "complexity": {
+      "best": "O(n + k)",
+      "average": "O(n + k)",
+      "worst": "O(n + k)",
+      "space": "O(n + k)"
+    },
     "stable": true,
     "pseudocode": [
       "min, max = smallest and largest value",
@@ -236,17 +445,40 @@
   "radix": {
     "name": "Radix Sort (LSD)",
     "category": "nonComparison",
-    "idea": "Sort by the last digit, then the tens digit, then the hundreds, using a stable counting pass each time.",
-    "description": "Least Significant Digit radix sort in base 10. Each pass groups the numbers by one digit with a stable counting sort. Because every pass is stable, the order from earlier digits is kept, so after the last digit the array is fully sorted. No key comparisons at all.",
-    "steps": [
-      "Start with the ones digit.",
-      "Count how many numbers have each digit 0-9.",
-      "Prefix sums give each digit group its position in the output.",
-      "Place the numbers right to left into their digit group (stable), then copy back.",
-      "Move to the next digit (tens, hundreds...) until the largest number has no more digits."
-    ],
-    "whenToUse": "Many integers or fixed-length keys (IDs, dates, strings of equal length). Cost grows with the number of digits d.",
-    "complexity": { "best": "O(d·(n + b))", "average": "O(d·(n + b))", "worst": "O(d·(n + b))", "space": "O(n + b)" },
+    "idea": {
+      "en": "Sort by the last digit, then the tens digit, then the hundreds, using a stable counting pass each time.",
+      "el": "Ταξινομούμε με βάση το τελευταίο ψηφίο, μετά το ψηφίο των δεκάδων, μετά των εκατοντάδων, με ένα ευσταθές πέρασμα μέτρησης κάθε φορά."
+    },
+    "description": {
+      "en": "Least Significant Digit radix sort in base 10. Each pass groups the numbers by one digit with a stable counting sort. Because every pass is stable, the order from earlier digits is kept, so after the last digit the array is fully sorted. No key comparisons at all.",
+      "el": "Radix sort ξεκινώντας από το λιγότερο σημαντικό ψηφίο (LSD), στο δεκαδικό σύστημα. Κάθε πέρασμα ομαδοποιεί τους αριθμούς με βάση ένα ψηφίο με ευσταθή counting sort. Επειδή κάθε πέρασμα είναι ευσταθές, η σειρά από τα προηγούμενα ψηφία διατηρείται, οπότε μετά το τελευταίο ψηφίο ο πίνακας είναι πλήρως ταξινομημένος. Καμία σύγκριση κλειδιών."
+    },
+    "steps": {
+      "en": [
+        "Start with the ones digit.",
+        "Count how many numbers have each digit 0-9.",
+        "Prefix sums give each digit group its position in the output.",
+        "Place the numbers right to left into their digit group (stable), then copy back.",
+        "Move to the next digit (tens, hundreds...) until the largest number has no more digits."
+      ],
+      "el": [
+        "Ξεκινάμε από το ψηφίο των μονάδων.",
+        "Μετράμε πόσοι αριθμοί έχουν κάθε ψηφίο 0-9.",
+        "Τα αθροίσματα προθέματος δίνουν σε κάθε ομάδα ψηφίου τη θέση της στην έξοδο.",
+        "Βάζουμε τους αριθμούς από δεξιά προς τα αριστερά στην ομάδα του ψηφίου τους (ευσταθώς) και αντιγράφουμε πίσω.",
+        "Πηγαίνουμε στο επόμενο ψηφίο (δεκάδες, εκατοντάδες...) μέχρι ο μεγαλύτερος αριθμός να μην έχει άλλα ψηφία."
+      ]
+    },
+    "whenToUse": {
+      "en": "Many integers or fixed-length keys (IDs, dates, strings of equal length). Cost grows with the number of digits d.",
+      "el": "Πολλοί ακέραιοι ή κλειδιά σταθερού μήκους (κωδικοί, ημερομηνίες, συμβολοσειρές ίδιου μήκους). Το κόστος μεγαλώνει με το πλήθος των ψηφίων d."
+    },
+    "complexity": {
+      "best": "O(d·(n + b))",
+      "average": "O(d·(n + b))",
+      "worst": "O(d·(n + b))",
+      "space": "O(n + b)"
+    },
     "stable": true,
     "pseudocode": [
       "shift keys so the smallest is 0 (only if negatives)",

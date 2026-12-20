@@ -1,4 +1,4 @@
-import { createRecorder } from './recorder.js';
+import { createRecorder, msg } from './recorder.js';
 
 // Counting Sort (stable version with prefix sums and an output buffer).
 // It never compares two keys with each other: it counts how often each value appears.
@@ -17,20 +17,20 @@ export function countingSort(input) {
 
   const min = Math.min(...a);
   const max = Math.max(...a);
-  rec.note('count', { message: `Keys range from ${min} to ${max}: ${max - min + 1} counters`, line: 1 });
+  rec.note('count', { message: msg('msg.countRange', { min, max, counters: max - min + 1 }), line: 1 });
 
   // 1) Count every value.
   const count = new Array(max - min + 1).fill(0);
   for (let i = 0; i < n; i++) {
     count[a[i] - min] += 1;
-    rec.note('count', { active: [i], message: `Count ${a[i]}: seen ${count[a[i] - min]} time(s)`, line: 2 });
+    rec.note('count', { active: [i], message: msg('msg.countValue', { value: a[i], seen: count[a[i] - min] }), line: 2 });
   }
 
   // 2) Prefix sums: count[k] = how many values are <= min + k (= end position of that value).
   for (let k = 1; k < count.length; k++) {
     count[k] += count[k - 1];
   }
-  rec.note('count', { message: 'Prefix sums: each counter now tells where its value ends in the output', line: 3 });
+  rec.note('count', { message: msg('msg.countPrefix'), line: 3 });
 
   // 3) Place values into the output, right to left, which keeps equal keys in order (stable).
   const output = new Array(n);
@@ -39,12 +39,12 @@ export function countingSort(input) {
     count[value - min] -= 1;
     const position = count[value - min];
     output[position] = value;
-    rec.note('count', { active: [i], message: `Place ${value} at output position ${position}`, line: 6 });
+    rec.note('count', { active: [i], message: msg('msg.countPlace', { value, position }), line: 6 });
   }
 
   // 4) Copy the output back into the main array: 1 write per element.
   output.forEach((value, index) => {
-    rec.write(index, value, { message: `Copy ${value} back to index ${index}`, line: 7 });
+    rec.write(index, value, { message: msg('msg.copyBack', { value, index }), line: 7 });
   });
 
   rec.complete();

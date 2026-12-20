@@ -1,4 +1,5 @@
 import ArrayBar from './ArrayBar.jsx';
+import { useI18n } from '../i18n/I18nContext.js';
 
 // Visual state of a bar for each frame operation (when the bar is active).
 // Explanatory operations (pivot, count, radix, split, merge, heapify, gap)
@@ -31,16 +32,17 @@ export default function ArrayVisualizer({
   message,
   legend,
 }) {
+  const { t, l } = useI18n();
   const maxValue = Math.max(...values, 1);
   const showLabels = values.length <= SHOW_LABELS_UP_TO;
   // Bars outside the current [lo, hi] range are dimmed (range = null means whole array).
   const isOutside = (index) => range !== null && (index < range[0] || index > range[1]);
 
   return (
-    <section className="panel visualizer" aria-label="Array visualization">
+    <section className="panel visualizer" aria-label={t('visualizer.label')}>
       <p className="message" aria-live="polite">
-        <span className={`op-tag op-${operation}`}>{operation}</span>
-        {message}
+        <span className={`op-tag op-${operation}`}>{t(`op.${operation}`)}</span>
+        {t(message.key, message.params)}
       </p>
 
       <div className="bars">
@@ -61,7 +63,7 @@ export default function ArrayVisualizer({
         {legend.map((item) => (
           <li key={item.state}>
             <span className={`swatch bar-${item.state}`} aria-hidden="true" />
-            {item.label}
+            {l(item.label)}
           </li>
         ))}
       </ul>

@@ -1,4 +1,4 @@
-import { createRecorder } from './recorder.js';
+import { createRecorder, msg } from './recorder.js';
 
 // Heap Sort with an iterative sift-down on a max heap stored in the array.
 // Children of index i live at 2i + 1 and 2i + 2. Not stable.
@@ -15,17 +15,17 @@ export function heapSort(input) {
 
       if (child + 1 < size) {
         rec.compare([child, child + 1], {
-          message: `Compare children ${a[child]} and ${a[child + 1]} of ${a[root]}`,
+          message: msg('msg.heapChildren', { a: a[child], b: a[child + 1], parent: a[root] }),
           line: 7,
           marked: [root],
         });
         if (a[child + 1] > a[child]) child += 1;
       }
 
-      rec.compare([root, child], { message: `Compare parent ${a[root]} with larger child ${a[child]}`, line: 8 });
+      rec.compare([root, child], { message: msg('msg.heapParent', { parent: a[root], child: a[child] }), line: 8 });
       if (a[root] >= a[child]) return;
 
-      rec.swap(root, child, { message: `Swap parent ${a[root]} with child ${a[child]}`, line: 9 });
+      rec.swap(root, child, { message: msg('msg.heapSwap', { parent: a[root], child: a[child] }), line: 9 });
       root = child;
     }
   }
@@ -35,7 +35,7 @@ export function heapSort(input) {
   if (n > 1) {
     // Phase 1: build a max heap from the bottom internal node up to the root.
     rec.setRange(0, n - 1);
-    rec.note('heapify', { message: 'Build a max heap: every parent must be >= its children', line: 1 });
+    rec.note('heapify', { message: msg('msg.heapBuild'), line: 1 });
     for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
       siftDown(i, n);
     }
@@ -43,8 +43,8 @@ export function heapSort(input) {
     // Phase 2: move the maximum (root) to the end and repair the smaller heap.
     for (let end = n - 1; end > 0; end--) {
       rec.setRange(0, end);
-      rec.swap(0, end, { message: `Move the maximum ${a[0]} to index ${end}`, line: 3 });
-      rec.mark([end], { message: `${a[end]} is in its final position`, line: 3 });
+      rec.swap(0, end, { message: msg('msg.heapMoveMax', { value: a[0], index: end }), line: 3 });
+      rec.mark([end], { message: msg('msg.final', { value: a[end] }), line: 3 });
       rec.setRange(0, end - 1);
       siftDown(0, end);
     }
